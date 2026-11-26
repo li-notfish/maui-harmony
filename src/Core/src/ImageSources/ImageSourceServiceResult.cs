@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 using System;
 #if __IOS__ || MACCATALYST
 using PlatformView = UIKit.UIImage;
@@ -6,9 +6,9 @@ using PlatformView = UIKit.UIImage;
 using PlatformView = Android.Graphics.Drawables.Drawable;
 #elif WINDOWS
 using PlatformView = Microsoft.UI.Xaml.Media.ImageSource;
-#elif TIZEN
+#elif TIZEN || HARMONYOS
 using PlatformView = Microsoft.Maui.Platform.MauiImageSource;
-#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN)
+#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN && !HARMONYOS)
 using PlatformView = System.Object;
 #endif
 

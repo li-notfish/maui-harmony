@@ -1,4 +1,4 @@
-﻿#nullable disable
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -30,6 +30,10 @@ namespace Microsoft.Maui.Controls
 
 			ButtonHandler.Mapper.ReplaceMapping<Button, IButtonHandler>(nameof(TextTransform), MapText);
 			ButtonHandler.Mapper.ReplaceMapping<Button, IButtonHandler>(nameof(Button.LineBreakMode), MapLineBreakMode);
+#if HARMONYOS
+			ButtonHandler.Mapper.ReplaceMapping<Button, IButtonHandler>(nameof(WidthRequest), MapWidthRequest);
+			ButtonHandler.Mapper.ReplaceMapping<Button, IButtonHandler>(nameof(HeightRequest), MapHeightRequest);
+#endif
 		}
 
 		/// <summary>
@@ -39,7 +43,16 @@ namespace Microsoft.Maui.Controls
 		/// <param name="button">The abstract control that is being mapped.</param>
 		public static void MapContentLayout(IButtonHandler handler, Button button)
 		{
+#if HARMONYOS
+			if (handler is ButtonHandler buttonHandler)
+			{
+				var layout = button.ContentLayout;
+				buttonHandler.UpdateContentLayout(new Microsoft.Maui.Platform.ButtonContentLayout(
+					(Microsoft.Maui.Platform.ButtonContentLayout.ImagePosition)(int)layout.Position, layout.Spacing));
+			}
+#else
 			handler.PlatformView.UpdateContentLayout(button);
+#endif
 		}
 
 		public static void MapContentLayout(ButtonHandler handler, Button button) =>

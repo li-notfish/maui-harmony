@@ -26,6 +26,9 @@ using ParentView = Microsoft.UI.Xaml.DependencyObject;
 #elif TIZEN
 using PlatformView = Tizen.NUI.BaseComponents.View;
 using ParentView = Tizen.NUI.BaseComponents.View;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.Bindings.NativeNode.ArkUINodeBase;
+using ParentView = HarmonyOS.Bindings.NativeNode.ArkUINodeBase;
 #else
 using PlatformView = System.Object;
 using ParentView = System.Object;

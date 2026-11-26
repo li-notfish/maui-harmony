@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Threading.Tasks;
 using Microsoft.Maui.Media;
@@ -9,7 +9,9 @@ using PlatformView = Android.App.Activity;
 #elif WINDOWS
 using PlatformView = Microsoft.UI.Xaml.Window;
 #elif TIZEN
-using PlatformView =  Tizen.NUI.Window;
+using PlatformView = Tizen.NUI.Window;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.Stack;
 #endif
 
 namespace Microsoft.Maui
@@ -38,7 +40,7 @@ namespace Microsoft.Maui
 		/// </remarks>
 		public static Task<IScreenshotResult?> CaptureAsync(this IWindow window)
 		{
-#if PLATFORM
+#if PLATFORM && !HARMONYOS
 			if (window?.Handler?.PlatformView is not PlatformView platformView)
 				return Task.FromResult<IScreenshotResult?>(null);
 
@@ -52,7 +54,7 @@ namespace Microsoft.Maui
 		}
 
 
-#if PLATFORM
+#if PLATFORM && !HARMONYOS
 		async static Task<IScreenshotResult?> CaptureAsync(PlatformView window) =>
 			await Screenshot.Default.CaptureAsync(window);
 #endif

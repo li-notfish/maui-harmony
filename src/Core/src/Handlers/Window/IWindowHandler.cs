@@ -6,7 +6,9 @@ using PlatformView = Android.App.Activity;
 using PlatformView = Microsoft.UI.Xaml.Window;
 #elif TIZEN
 using PlatformView = Tizen.NUI.Window;
-#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN)
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.Stack;
+#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN && !HARMONYOS)
 using PlatformView = System.Object;
 #endif
 

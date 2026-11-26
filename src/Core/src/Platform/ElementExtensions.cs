@@ -20,7 +20,12 @@ using PlatformView = Tizen.NUI.BaseComponents.View;
 using BasePlatformType = System.Object;
 using PlatformWindow = Tizen.NUI.Window;
 using PlatformApplication = Tizen.Applications.CoreApplication;
-#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN)
+#elif HARMONYOS
+using PlatformView = HarmonyOS.Bindings.NativeNode.ArkUINodeBase;
+using BasePlatformType = System.Object;
+using PlatformWindow = HarmonyOS.ArkUI.Stack;
+using PlatformApplication = Microsoft.Maui.MauiApplication;
+#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN && !HARMONYOS)
 using PlatformView = System.Object;
 using BasePlatformType = System.Object;
 using IPlatformViewHandler = Microsoft.Maui.IViewHandler;

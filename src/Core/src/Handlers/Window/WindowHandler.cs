@@ -8,6 +8,8 @@ using PlatformView = Android.App.Activity;
 using PlatformView = Microsoft.UI.Xaml.Window;
 #elif TIZEN
 using PlatformView = Tizen.NUI.Window;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.Stack;
 #endif
 
 namespace Microsoft.Maui.Handlers

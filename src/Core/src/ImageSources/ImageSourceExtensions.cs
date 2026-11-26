@@ -12,7 +12,9 @@ using PlatformImage = Android.Graphics.Drawables.Drawable;
 using PlatformImage = Microsoft.UI.Xaml.Media.ImageSource;
 #elif TIZEN
 using PlatformImage = Microsoft.Maui.Platform.MauiImageSource;
-#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN)
+#elif HARMONYOS
+using PlatformImage = Microsoft.Maui.Platform.MauiImageSource;
+#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN && !HARMONYOS)
 using PlatformImage = System.Object;
 #endif
 
@@ -56,7 +58,7 @@ namespace Microsoft.Maui
 #elif WINDOWS
 			var scale = mauiContext.GetOptionalPlatformWindow()?.GetDisplayDensity() ?? 1.0f;
 			return imageSourceService.GetImageSourceAsync(imageSource, scale);
-#elif TIZEN
+#elif TIZEN || HARMONYOS
 			return imageSourceService.GetImageAsync(imageSource);
 #else
 			throw new NotImplementedException();

@@ -271,6 +271,8 @@
         Update="Tizen.UIExtensions.NUI"
         Version="$(TizenUIExtensionsVersion)"
     />
+    <PackageReference Update="HarmonyOS.Bindings" Version="$(HarmonyOSPackagesVersion)" />
+    <PackageReference Update="HarmonyOS.Interop" Version="$(HarmonyOSPackagesVersion)" />
     <PackageReference
         Update="Svg.Skia"
         Version="$(SvgSkiaPackageVersion)"

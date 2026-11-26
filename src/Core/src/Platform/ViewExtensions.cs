@@ -21,6 +21,9 @@ using ParentView = Microsoft.UI.Xaml.DependencyObject;
 #elif TIZEN
 using PlatformView = Tizen.NUI.BaseComponents.View;
 using ParentView = Tizen.NUI.BaseComponents.View;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.Bindings.NativeNode.ArkUINodeBase;
+using ParentView = HarmonyOS.Bindings.NativeNode.ArkUINodeBase;
 #else
 using PlatformView = System.Object;
 using ParentView = System.Object;
@@ -144,7 +147,11 @@ namespace Microsoft.Maui.Platform
 				if (platformViewHandler.ContainerView is IUIViewLifeCycleEvents)
 					return platformViewHandler.ContainerView.OnUnloaded(action);
 #endif
+#if HARMONYOS
+				return ((HarmonyOS.Bindings.NativeNode.ArkUINodeBase)platformViewHandler.PlatformView).OnUnloaded(action);
+#else
 				return platformViewHandler.PlatformView.OnUnloaded(action);
+#endif
 			}
 
 			throw new InvalidOperationException("Handler is not set on element");
@@ -163,7 +170,11 @@ namespace Microsoft.Maui.Platform
 				if (platformViewHandler.ContainerView is IUIViewLifeCycleEvents)
 					return platformViewHandler.ContainerView.OnLoaded(action);
 #endif
+#if HARMONYOS
+				return ((HarmonyOS.Bindings.NativeNode.ArkUINodeBase)platformViewHandler.PlatformView).OnLoaded(action);
+#else
 				return platformViewHandler.PlatformView.OnLoaded(action);
+#endif
 			}
 
 			throw new InvalidOperationException("Handler is not set on element");
@@ -207,7 +218,9 @@ namespace Microsoft.Maui.Platform
 			if (element.Handler is not IPlatformViewHandler pvh)
 				return false;
 
-#if PLATFORM
+#if HARMONYOS
+			return pvh.PlatformView is not null;
+#elif PLATFORM
 			return pvh.PlatformView?.IsLoaded() == true;
 #else
 			return true;
@@ -219,6 +232,10 @@ namespace Microsoft.Maui.Platform
 #if PLATFORM
 		internal static T? FindDescendantView<T>(this PlatformView view, Func<PlatformView, bool> predicate) where T : PlatformView
 		{
+#if HARMONYOS
+			// Child enumeration is not exposed by the current ArkUINodeBase binding.
+			return null;
+#else
 			var queue = new Queue<PlatformView>();
 			queue.Enqueue(view);
 
@@ -246,6 +263,7 @@ namespace Microsoft.Maui.Platform
 			}
 
 			return null;
+#endif
 		}
 #endif
 	}

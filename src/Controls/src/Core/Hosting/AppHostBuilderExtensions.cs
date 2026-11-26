@@ -3,8 +3,12 @@ using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Maui.Controls.Diagnostics;
+#if !HARMONYOS
 using Microsoft.Maui.Controls.Handlers;
+#endif
+#if !HARMONYOS
 using Microsoft.Maui.Controls.Handlers.Items;
+#endif
 using Microsoft.Maui.Controls.Shapes;
 using Microsoft.Maui.Dispatching;
 using Microsoft.Maui.Handlers;
@@ -63,6 +67,11 @@ public static partial class AppHostBuilderExtensions
 
 	internal static IMauiHandlersCollection AddControlsHandlers(this IMauiHandlersCollection handlersCollection)
 	{
+#if HARMONYOS
+		handlersCollection.AddHandler<Button, ButtonHandler>();
+		handlersCollection.AddHandler<Label, LabelHandler>();
+		handlersCollection.AddHandler<Window, WindowHandler>();
+#else
 #if IOS || MACCATALYST
 		handlersCollection.AddHandler<CollectionView, CollectionViewHandler2>();
 		handlersCollection.AddHandler<CarouselView, CarouselViewHandler2>();
@@ -230,6 +239,7 @@ public static partial class AppHostBuilderExtensions
 		handlersCollection.AddHandler<TabbedPage, TabbedViewHandler>();
 #endif
 
+#endif
 		return handlersCollection;
 	}
 
@@ -311,6 +321,7 @@ public static partial class AppHostBuilderExtensions
 		Application.RemapForControls();
 		VisualElement.RemapIfNeeded();
 		Button.RemapForControls();
+#if !HARMONYOS
 		DatePicker.RemapForControls();
 		RadioButton.RemapForControls();
 		FlyoutPage.RemapForControls();
@@ -333,6 +344,7 @@ public static partial class AppHostBuilderExtensions
 		ImageButton.RemapForControls();
 
 		Slider.RemapForControls();
+#endif
 		return builder;
 	}
 }

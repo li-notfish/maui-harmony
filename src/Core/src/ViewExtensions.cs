@@ -1,4 +1,4 @@
-﻿using Microsoft.Maui.Graphics;
+using Microsoft.Maui.Graphics;
 using System;
 using System.Threading.Tasks;
 using Microsoft.Maui.Media;
@@ -19,6 +19,9 @@ using ParentView = Microsoft.UI.Xaml.DependencyObject;
 #elif TIZEN
 using PlatformView = Tizen.NUI.BaseComponents.View;
 using ParentView = Tizen.NUI.BaseComponents.View;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.Bindings.NativeNode.ArkUINodeBase;
+using ParentView = HarmonyOS.Bindings.NativeNode.ArkUINodeBase;
 #else
 using PlatformView = System.Object;
 using ParentView = System.Object;
@@ -91,7 +94,7 @@ namespace Microsoft.Maui
 		/// </remarks>
 		public static Task<IScreenshotResult?> CaptureAsync(this IView view)
 		{
-#if PLATFORM
+#if PLATFORM && !HARMONYOS
 			if (view?.ToPlatform() is not PlatformView platformView)
 				return Task.FromResult<IScreenshotResult?>(null);
 
@@ -105,7 +108,7 @@ namespace Microsoft.Maui
 		}
 
 
-#if PLATFORM
+#if PLATFORM && !HARMONYOS
 		async static Task<IScreenshotResult?> CaptureAsync(PlatformView window) =>
 			await Screenshot.Default.CaptureAsync(window);
 #endif

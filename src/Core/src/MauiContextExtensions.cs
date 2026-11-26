@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Maui.Animations;
 using Microsoft.Maui.Dispatching;
 using Microsoft.Maui.Devices;
@@ -17,6 +17,9 @@ using NativeWindow = Android.App.Activity;
 #elif TIZEN
 using NativeApplication = Tizen.Applications.CoreApplication;
 using NativeWindow = Tizen.NUI.Window;
+#elif HARMONYOS
+using NativeApplication = Microsoft.Maui.MauiApplication;
+using NativeWindow = HarmonyOS.ArkUI.Stack;
 #else
 using NativeApplication = System.Object;
 using NativeWindow = System.Object;

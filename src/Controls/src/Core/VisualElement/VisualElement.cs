@@ -2343,7 +2343,9 @@ namespace Microsoft.Maui.Controls
 		{
 			get
 			{
-#if PLATFORM
+#if HARMONYOS
+				bool isLoaded = (Handler?.PlatformView as HarmonyOS.Bindings.NativeNode.ArkUINodeBase)?.IsLoaded() == true;
+#elif PLATFORM
 				bool isLoaded = (Handler as IPlatformViewHandler)?.PlatformView?.IsLoaded() == true;
 #else
 				bool isLoaded = Window != null;

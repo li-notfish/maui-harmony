@@ -7,7 +7,9 @@ using PlatformView = AndroidX.AppCompat.Widget.AppCompatTextView;
 using PlatformView = Microsoft.UI.Xaml.Controls.TextBlock;
 #elif TIZEN
 using PlatformView = Tizen.UIExtensions.NUI.Label;
-#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !TIZEN)
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.Text;
+#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !TIZEN && !HARMONYOS)
 using PlatformView = System.Object;
 #endif
 
@@ -24,6 +26,8 @@ namespace Microsoft.Maui.Handlers
 			[nameof(ILabel.Background)] = MapBackground,
 			[nameof(ILabel.Height)] = MapHeight,
 			[nameof(ILabel.Opacity)] = MapOpacity,
+#elif HARMONYOS
+			[nameof(ILabel.Background)] = MapBackground,
 #endif
 #if TIZEN
 			[nameof(ILabel.Shadow)] = MapShadow,

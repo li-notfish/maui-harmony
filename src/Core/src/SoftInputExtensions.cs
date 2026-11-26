@@ -145,7 +145,7 @@ public static partial class SoftInputExtensions
 	}
 }
 
-#if NETSTANDARD || !PLATFORM
+#if NETSTANDARD || !PLATFORM || HARMONYOS
 public static partial class SoftInputExtensions
 {
 	static bool HideSoftInput(this object _) => throw new NotSupportedException();
