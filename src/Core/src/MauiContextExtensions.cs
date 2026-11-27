@@ -19,7 +19,7 @@ using NativeApplication = Tizen.Applications.CoreApplication;
 using NativeWindow = Tizen.NUI.Window;
 #elif HARMONYOS
 using NativeApplication = Microsoft.Maui.MauiApplication;
-using NativeWindow = HarmonyOS.ArkUI.Stack;
+using NativeWindow = HarmonyOS.ArkUI.Window;
 #else
 using NativeApplication = System.Object;
 using NativeWindow = System.Object;

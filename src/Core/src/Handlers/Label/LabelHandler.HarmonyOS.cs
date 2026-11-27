@@ -29,6 +29,8 @@ public partial class LabelHandler : ViewHandler<ILabel, ArkText>
 	{
 		if (label.TextColor is not null)
 			handler.PlatformView?.SetFontColor(label.TextColor);
+		else
+			handler.PlatformView?.ResetAttribute(ArkUI_NodeAttributeType.NODE_FONT_COLOR);
 	}
 
 	public static void MapHorizontalTextAlignment(ILabelHandler handler, ILabel label) =>
@@ -56,12 +58,17 @@ public partial class LabelHandler : ViewHandler<ILabel, ArkText>
 	{
 		if (label.LineHeight >= 0)
 			handler.PlatformView?.SetLineHeightMultiple((float)label.LineHeight);
+		else
+			handler.PlatformView?.ResetAttribute(ArkUI_NodeAttributeType.NODE_TEXT_LINE_HEIGHT_MULTIPLE);
 	}
 
 	public static void MapPadding(ILabelHandler handler, ILabel label)
 	{
 		var padding = label.Padding;
-		handler.PlatformView?.SetPaddingEdges((float)padding.Top, (float)padding.Right, (float)padding.Bottom, (float)padding.Left);
+		if (padding.Top == 0 && padding.Right == 0 && padding.Bottom == 0 && padding.Left == 0)
+			handler.PlatformView?.ResetAttribute(ArkUI_NodeAttributeType.NODE_PADDING);
+		else
+			handler.PlatformView?.SetPaddingEdges((float)padding.Top, (float)padding.Right, (float)padding.Bottom, (float)padding.Left);
 	}
 
 	public void SetLineBreakMode(LineBreakMode lineBreakMode, int maxLines)

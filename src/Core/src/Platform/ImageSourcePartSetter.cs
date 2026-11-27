@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 #if __IOS__ || MACCATALYST
 using PlatformImage = UIKit.UIImage;
 #elif MONOANDROID
@@ -21,7 +21,7 @@ namespace Microsoft.Maui.Platform
 		readonly WeakReference<T> _handler;
 
 		public ImageSourcePartSetter(T handler) =>
-			_handler = new WeakReference<T>(handler);
+			_handler = new(handler);
 
 		public IImageSourcePart? ImageSourcePart =>
 			Handler?.VirtualView as IImageSourcePart ?? Handler?.VirtualView as IImage;

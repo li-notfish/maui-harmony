@@ -16,7 +16,20 @@ namespace Microsoft.Maui.Platform
 			throw new InvalidOperationException("The HarmonyOS MAUI window has not been created.");
 		}
 
-		public static IWindow CreatePlatformWindow(this MauiApplication platformApplication, IApplication application, Stack platformWindow)
+		public static IWindow? GetWindow(this Stack platformWindow)
+		{
+			var application = IPlatformApplication.Current?.Application;
+			if (application is null)
+				return null;
+			foreach (var window in application.Windows)
+			{
+				if (ReferenceEquals(window.Handler?.PlatformView, platformWindow))
+					return window;
+			}
+			return null;
+		}
+
+		public static IWindow CreatePlatformWindow(this MauiApplication platformApplication, IApplication application, Window platformWindow)
 		{
 			if (application.Handler?.MauiContext is not { } applicationContext)
 				throw new InvalidOperationException("The application handler must be connected before creating a window.");

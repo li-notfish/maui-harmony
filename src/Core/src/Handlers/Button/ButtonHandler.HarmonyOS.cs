@@ -62,8 +62,18 @@ public partial class ButtonHandler : ViewHandler<IButton, HarmonyOS.ArkUI.Flex>
 
 	public static void MapBackground(IButtonHandler handler, IButton button)
 	{
-		if (button.Background is SolidPaint solid && solid.Color is not null)
-			handler.PlatformView?.SetBackgroundColor(solid.Color.ToUint());
+		if (handler.PlatformView is not { } platformView)
+			return;
+
+		if (button.Background is SolidPaint { Color: not null } solid)
+		{
+			platformView.UpdateBackground(solid);
+		}
+		else
+		{
+			platformView.ResetBackground();
+			platformView.SetBackgroundColor(HarmonyControlDefaults.ButtonBackground.ToUint());
+		}
 	}
 
 	public static void MapText(IButtonHandler handler, IText button)
@@ -99,8 +109,8 @@ public partial class ButtonHandler : ViewHandler<IButton, HarmonyOS.ArkUI.Flex>
 
 	public static void MapTextColor(IButtonHandler handler, ITextStyle button)
 	{
-		if (handler is ButtonHandler { _label: { } label } && button.TextColor is not null)
-			label.SetFontColor(button.TextColor);
+		if (handler is ButtonHandler { _label: { } label })
+			label.SetFontColor(button.TextColor ?? HarmonyControlDefaults.ButtonTextColor);
 	}
 
 	public static void MapFont(IButtonHandler handler, ITextStyle button)
@@ -118,26 +128,26 @@ public partial class ButtonHandler : ViewHandler<IButton, HarmonyOS.ArkUI.Flex>
 	public static void MapPadding(IButtonHandler handler, IButton button)
 	{
 		var padding = button.Padding;
-		if (padding.Top > 0 || padding.Right > 0 || padding.Bottom > 0 || padding.Left > 0)
-			handler.PlatformView?.SetPaddingEdges((float)padding.Top, (float)padding.Right, (float)padding.Bottom, (float)padding.Left);
+		if (padding.IsNaN)
+			padding = HarmonyControlDefaults.ButtonPadding;
+		handler.PlatformView?.SetPaddingEdges((float)padding.Top, (float)padding.Right, (float)padding.Bottom, (float)padding.Left);
 	}
 
 	public static void MapStrokeColor(IButtonHandler handler, IButtonStroke buttonStroke)
 	{
 		if (buttonStroke.StrokeColor is not null)
 			handler.PlatformView?.SetBorderColor(buttonStroke.StrokeColor.ToUint());
+		else
+			handler.PlatformView?.ResetAttribute(ArkUI_NodeAttributeType.NODE_BORDER_COLOR);
 	}
 
-	public static void MapStrokeThickness(IButtonHandler handler, IButtonStroke buttonStroke)
-	{
-		if (buttonStroke.StrokeThickness >= 0)
-			handler.PlatformView?.SetBorderWidth((float)buttonStroke.StrokeThickness);
-	}
+	public static void MapStrokeThickness(IButtonHandler handler, IButtonStroke buttonStroke) =>
+		handler.PlatformView?.SetBorderWidth((float)(buttonStroke.StrokeThickness >= 0 ? buttonStroke.StrokeThickness : 0));
 
 	public static void MapCornerRadius(IButtonHandler handler, IButtonStroke buttonStroke)
 	{
-		if (buttonStroke.CornerRadius >= 0)
-			handler.PlatformView?.SetBorderRadius(buttonStroke.CornerRadius, buttonStroke.CornerRadius, buttonStroke.CornerRadius, buttonStroke.CornerRadius);
+		var radius = buttonStroke.CornerRadius >= 0 ? buttonStroke.CornerRadius : HarmonyControlDefaults.ButtonCornerRadius;
+		handler.PlatformView?.SetBorderRadius(radius, radius, radius, radius);
 	}
 
 	public static void MapImageSource(IButtonHandler handler, IImage image) =>

@@ -3,12 +3,8 @@ using System.Diagnostics.CodeAnalysis;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Maui.Controls.Diagnostics;
-#if !HARMONYOS
 using Microsoft.Maui.Controls.Handlers;
-#endif
-#if !HARMONYOS
 using Microsoft.Maui.Controls.Handlers.Items;
-#endif
 using Microsoft.Maui.Controls.Shapes;
 using Microsoft.Maui.Dispatching;
 using Microsoft.Maui.Handlers;
@@ -68,9 +64,36 @@ public static partial class AppHostBuilderExtensions
 	internal static IMauiHandlersCollection AddControlsHandlers(this IMauiHandlersCollection handlersCollection)
 	{
 #if HARMONYOS
+		handlersCollection.AddHandler<Application, ApplicationHandler>();
 		handlersCollection.AddHandler<Button, ButtonHandler>();
 		handlersCollection.AddHandler<Label, LabelHandler>();
 		handlersCollection.AddHandler<Window, WindowHandler>();
+		handlersCollection.AddHandler<BoxView, BoxViewHandler>();
+		handlersCollection.AddHandler<IContentView, ContentViewHandler>();
+		handlersCollection.AddHandler<ContentView, ContentViewHandler>();
+		handlersCollection.AddHandler<Page, PageHandler>();
+		handlersCollection.AddHandler<CollectionView, CollectionViewHandler>();
+		handlersCollection.AddHandler<CarouselView, CarouselViewHandler>();
+		handlersCollection.AddHandler<MenuBar, MenuBarHandler>();
+		handlersCollection.AddHandler<MenuBarItem, MenuBarItemHandler>();
+		handlersCollection.AddHandler<MenuFlyout, MenuFlyoutHandler>();
+		handlersCollection.AddHandler<MenuFlyoutItem, MenuFlyoutItemHandler>();
+		handlersCollection.AddHandler<MenuFlyoutSubItem, MenuFlyoutSubItemHandler>();
+		handlersCollection.AddHandler<MenuFlyoutSeparator, MenuFlyoutSeparatorHandler>();
+#pragma warning disable CS0618
+		handlersCollection.AddHandler(typeof(TextCell), typeof(Handlers.Compatibility.TextCellRenderer));
+		handlersCollection.AddHandler(typeof(ImageCell), typeof(Handlers.Compatibility.ImageCellRenderer));
+		handlersCollection.AddHandler(typeof(EntryCell), typeof(Handlers.Compatibility.EntryCellRenderer));
+		handlersCollection.AddHandler(typeof(SwitchCell), typeof(Handlers.Compatibility.SwitchCellRenderer));
+		handlersCollection.AddHandler(typeof(ViewCell), typeof(Handlers.Compatibility.ViewCellRenderer));
+		handlersCollection.AddHandler(typeof(Frame), typeof(Handlers.Compatibility.FrameRenderer));
+#pragma warning restore CS0618
+		handlersCollection.AddHandler<Shell, ShellHandler>();
+		handlersCollection.AddHandler<ShellItem, ShellItemHandler>();
+		handlersCollection.AddHandler<ShellSection, ShellSectionHandler>();
+		handlersCollection.AddHandler<NavigationPage, NavigationViewHandler>();
+		handlersCollection.AddHandler<FlyoutPage, FlyoutViewHandler>();
+		handlersCollection.AddHandler<TabbedPage, TabbedViewHandler>();
 #else
 #if IOS || MACCATALYST
 		handlersCollection.AddHandler<CollectionView, CollectionViewHandler2>();
@@ -263,11 +286,13 @@ public static partial class AppHostBuilderExtensions
 			handlers.AddControlsHandlers();
 		});
 
+#if !HARMONYOS
 		// NOTE: not registered under NativeAOT or TrimMode=Full scenarios
 		if (RuntimeFeature.IsHybridWebViewSupported)
 		{
 			builder.Services.AddScoped<IHybridWebViewTaskManager>(_ => new HybridWebViewTaskManager());
 		}
+#endif
 
 		builder.ConfigureMauiControlsDiagnostics();
 
@@ -321,7 +346,10 @@ public static partial class AppHostBuilderExtensions
 		Application.RemapForControls();
 		VisualElement.RemapIfNeeded();
 		Button.RemapForControls();
-#if !HARMONYOS
+#if HARMONYOS
+		NavigationPage.RemapForControls();
+		TabbedPage.RemapForControls();
+#else
 		DatePicker.RemapForControls();
 		RadioButton.RemapForControls();
 		FlyoutPage.RemapForControls();

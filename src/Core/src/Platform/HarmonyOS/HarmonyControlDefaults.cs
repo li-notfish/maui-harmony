@@ -7,4 +7,7 @@ public static class HarmonyControlDefaults
 	public static float ButtonCornerRadius { get; set; } = 20f;
 	public static Thickness ButtonPadding { get; set; } = new(24, 8);
 	public static double ButtonFontSize { get; set; } = 16.0;
+	public static double TextFontSizeDefault { get; set; } = 16.0;
+	public static double DetailTextFontSizeDefault { get; set; } = 12.0;
+	public static double StatusTextFontSizeDefault { get; set; } = 14.0;
 }

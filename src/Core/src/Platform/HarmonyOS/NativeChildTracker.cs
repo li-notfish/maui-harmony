@@ -26,13 +26,13 @@ internal sealed class NativeChildTracker<TNode> where TNode : IDisposable
 	{
 		var next = children as IList<TNode> ?? new List<TNode>(children);
 		var retained = new HashSet<TNode>(next);
+		_removeAllChildren();
 		foreach (var old in _children)
 		{
 			if (!retained.Contains(old))
 				old.Dispose();
 		}
 
-		_removeAllChildren();
 		_children.Clear();
 		foreach (var child in next)
 		{
@@ -43,9 +43,9 @@ internal sealed class NativeChildTracker<TNode> where TNode : IDisposable
 
 	public void Clear()
 	{
+		_removeAllChildren();
 		foreach (var child in _children)
 			child.Dispose();
-		_removeAllChildren();
 		_children.Clear();
 	}
 }

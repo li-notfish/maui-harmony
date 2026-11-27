@@ -1,4 +1,4 @@
-﻿#if __IOS__ || MACCATALYST
+#if __IOS__ || MACCATALYST
 using PlatformView = UIKit.UIView;
 #elif MONOANDROID
 using PlatformView = Android.Views.View;
@@ -6,7 +6,9 @@ using PlatformView = Android.Views.View;
 using PlatformView = Microsoft.Maui.Platform.RootNavigationView;
 #elif TIZEN
 using PlatformView = Tizen.UIExtensions.NUI.DrawerView;
-#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID)
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.FlyoutView;
+#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !HARMONYOS)
 using PlatformView = System.Object;
 #endif
 
@@ -20,7 +22,7 @@ namespace Microsoft.Maui.Handlers
 		// So we have a separate mapper for them.
 		private static readonly IPropertyMapper<IFlyoutView, IFlyoutViewHandler> FlyoutLayoutMapper = new PropertyMapper<IFlyoutView, IFlyoutViewHandler>()
 		{
-#if ANDROID || WINDOWS || TIZEN
+#if ANDROID || WINDOWS || TIZEN || HARMONYOS
 			[nameof(IFlyoutView.Flyout)] = MapFlyout,
 			[nameof(IFlyoutView.Detail)] = MapDetail,
 #endif
@@ -28,7 +30,7 @@ namespace Microsoft.Maui.Handlers
 
 		public static IPropertyMapper<IFlyoutView, IFlyoutViewHandler> Mapper = new PropertyMapper<IFlyoutView, IFlyoutViewHandler>(ViewHandler.ViewMapper, FlyoutLayoutMapper)
 		{
-#if ANDROID || WINDOWS || TIZEN
+#if ANDROID || WINDOWS || TIZEN || HARMONYOS
 			[nameof(IFlyoutView.IsPresented)] = MapIsPresented,
 			[nameof(IFlyoutView.FlyoutBehavior)] = MapFlyoutBehavior,
 			[nameof(IFlyoutView.FlyoutWidth)] = MapFlyoutWidth,

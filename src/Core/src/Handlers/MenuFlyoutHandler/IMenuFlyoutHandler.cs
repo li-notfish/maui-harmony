@@ -1,5 +1,7 @@
-﻿#if WINDOWS
+#if WINDOWS
 using PlatformView = Microsoft.UI.Xaml.Controls.MenuFlyout;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.Menu;
 #else
 using PlatformView = System.Object;
 #endif

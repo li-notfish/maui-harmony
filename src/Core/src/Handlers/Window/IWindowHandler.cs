@@ -1,4 +1,4 @@
-﻿#if __IOS__ || MACCATALYST
+#if __IOS__ || MACCATALYST
 using PlatformView = UIKit.UIWindow;
 #elif MONOANDROID
 using PlatformView = Android.App.Activity;
@@ -7,7 +7,7 @@ using PlatformView = Microsoft.UI.Xaml.Window;
 #elif TIZEN
 using PlatformView = Tizen.NUI.Window;
 #elif HARMONYOS
-using PlatformView = HarmonyOS.ArkUI.Stack;
+using PlatformView = HarmonyOS.ArkUI.Window;
 #elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN && !HARMONYOS)
 using PlatformView = System.Object;
 #endif

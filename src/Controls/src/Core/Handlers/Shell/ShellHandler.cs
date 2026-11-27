@@ -1,5 +1,5 @@
-﻿#nullable disable
-#if WINDOWS || TIZEN
+#nullable disable
+#if WINDOWS || TIZEN || HARMONYOS
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,7 +14,9 @@ namespace Microsoft.Maui.Controls.Handlers
 		public static PropertyMapper<Shell, ShellHandler> Mapper =
 				new PropertyMapper<Shell, ShellHandler>(ElementMapper)
 				{
+#if WINDOWS || TIZEN
 					[nameof(IToolbarElement.Toolbar)] = (handler, view) => ViewHandler.MapToolbar(handler, view),
+#endif
 					[nameof(IFlyoutView.Flyout)] = MapFlyout,
 					[nameof(IFlyoutView.IsPresented)] = MapIsPresented,
 					[nameof(IFlyoutView.FlyoutBehavior)] = MapFlyoutBehavior,
@@ -33,7 +35,11 @@ namespace Microsoft.Maui.Controls.Handlers
 					[nameof(Shell.FlyoutItems)] = MapFlyoutItems,
 #if WINDOWS
 					[nameof(Shell.FlyoutIcon)] = MapFlyoutIcon,
+#endif
+#if WINDOWS || HARMONYOS
 					[nameof(Shell.FlyoutContentTemplate)] = MapFlyout,
+#endif
+#if WINDOWS
 					[nameof(Shell.FlowDirection)] = MapFlowDirection,
 					[nameof(Shell.FlyoutBackgroundImage)] = MapFlyoutBackgroundImage,
 					[nameof(Shell.FlyoutBackgroundImageAspect)] = MapFlyoutBackgroundImage,

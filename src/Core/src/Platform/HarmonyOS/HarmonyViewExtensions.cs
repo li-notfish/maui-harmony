@@ -39,18 +39,38 @@ public static class HarmonyViewExtensions
 		switch (paint)
 		{
 			case SolidPaint solid when solid.Color is not null:
+				ResetGradients(node);
 				node.SetBackgroundColor(solid.Color.ToUint());
 				break;
 			case LinearGradientPaint linear when linear.GradientStops.Length > 0:
+				node.ResetAttribute(ArkUI_NodeAttributeType.NODE_BACKGROUND_COLOR);
+				node.ResetAttribute(ArkUI_NodeAttributeType.NODE_RADIAL_GRADIENT);
 				node.SetLinearGradient(GetGradientAngle(linear), false,
 					GetGradientColors(linear.GradientStops), GetGradientOffsets(linear.GradientStops));
 				break;
 			case RadialGradientPaint radial when radial.GradientStops.Length > 0:
+				node.ResetAttribute(ArkUI_NodeAttributeType.NODE_BACKGROUND_COLOR);
+				node.ResetAttribute(ArkUI_NodeAttributeType.NODE_LINEAR_GRADIENT);
 				node.SetRadialGradient((float)radial.Center.X, (float)radial.Center.Y,
 					(float)radial.Radius, false, GetGradientColors(radial.GradientStops),
 					GetGradientOffsets(radial.GradientStops));
 				break;
+			default:
+				node.ResetBackground();
+				break;
 		}
+	}
+
+	internal static void ResetBackground(this ArkNode node)
+	{
+		node.ResetAttribute(ArkUI_NodeAttributeType.NODE_BACKGROUND_COLOR);
+		ResetGradients(node);
+	}
+
+	static void ResetGradients(ArkNode node)
+	{
+		node.ResetAttribute(ArkUI_NodeAttributeType.NODE_LINEAR_GRADIENT);
+		node.ResetAttribute(ArkUI_NodeAttributeType.NODE_RADIAL_GRADIENT);
 	}
 
 	public static void UpdateOpacity(this ArkNode node, IView view) => node.UpdateOpacity(view.Opacity);

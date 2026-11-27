@@ -9,7 +9,7 @@ using PlatformView = Microsoft.UI.Xaml.Window;
 #elif TIZEN
 using PlatformView = Tizen.NUI.Window;
 #elif HARMONYOS
-using PlatformView = HarmonyOS.ArkUI.Stack;
+using PlatformView = HarmonyOS.ArkUI.Window;
 #endif
 
 namespace Microsoft.Maui.Handlers
@@ -34,7 +34,7 @@ namespace Microsoft.Maui.Handlers
 #if ANDROID || WINDOWS || TIZEN
 			[nameof(IToolbarElement.Toolbar)] = MapToolbar,
 #endif
-#if WINDOWS || IOS
+#if WINDOWS || IOS || HARMONYOS
 			[nameof(IMenuBarElement.MenuBar)] = MapMenuBar,
 #endif
 #if WINDOWS

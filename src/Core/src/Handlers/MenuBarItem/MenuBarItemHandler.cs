@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 #if IOS || MACCATALYST
@@ -9,6 +9,8 @@ using PlatformView = Android.Views.View;
 using PlatformView = Microsoft.UI.Xaml.Controls.MenuBarItem;
 #elif TIZEN
 using PlatformView = Tizen.NUI.BaseComponents.View;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.MenuItem;
 #elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN)
 using PlatformView = System.Object;
 #endif
@@ -20,10 +22,10 @@ namespace Microsoft.Maui.Handlers
 
 		public static IPropertyMapper<IMenuBarItem, IMenuBarItemHandler> Mapper = new PropertyMapper<IMenuBarItem, IMenuBarItemHandler>(ElementMapper)
 		{
-#if WINDOWS
+#if WINDOWS || HARMONYOS
 			[nameof(IMenuBarItem.Text)] = MapText,
 #endif
-#if MACCATALYST || IOS || WINDOWS
+#if MACCATALYST || IOS || WINDOWS || HARMONYOS
 			[nameof(IMenuBarItem.IsEnabled)] = MapIsEnabled,
 #endif
 		};

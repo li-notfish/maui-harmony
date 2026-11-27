@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 #if __IOS__ || MACCATALYST
 using PlatformView = Microsoft.Maui.Platform.ContentView;
 #elif MONOANDROID
@@ -7,7 +7,9 @@ using PlatformView = Microsoft.Maui.Platform.ContentViewGroup;
 using PlatformView = Microsoft.Maui.Platform.ContentPanel;
 #elif TIZEN
 using PlatformView = Microsoft.Maui.Platform.ContentViewGroup;
-#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN)
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.ContentView;
+#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN && !HARMONYOS)
 using PlatformView = System.Object;
 #endif
 
@@ -23,7 +25,7 @@ namespace Microsoft.Maui.Handlers
 			new PropertyMapper<IContentView, IContentViewHandler>(ViewMapper)
 			{
 				[nameof(IContentView.Content)] = MapContent,
-#if TIZEN
+#if TIZEN || HARMONYOS
 				[nameof(IContentView.Background)] = MapBackground,
 #endif
 			};
@@ -50,7 +52,7 @@ namespace Microsoft.Maui.Handlers
 
 		PlatformView IContentViewHandler.PlatformView => PlatformView;
 
-#if TIZEN
+#if TIZEN || HARMONYOS
 		/// <summary>
 		/// Maps the abstract <see cref="IView.Background"/> property to the platform-specific implementations.
 		/// </summary>

@@ -69,7 +69,7 @@
     <!-- Samsung/Tizen.NET -->
     <SamsungTizenSdkPackageVersion>8.0.148</SamsungTizenSdkPackageVersion>
     <!-- HarmonyOS bindings supplied by DotHarmony.Binding -->
-    <HarmonyOSPackagesVersion>1.2.1</HarmonyOSPackagesVersion>
+    <HarmonyOSPackagesVersion>1.2.9</HarmonyOSPackagesVersion>
     <!-- wasdk -->
     <MicrosoftWindowsAppSDKPackageVersion>1.8.260529003</MicrosoftWindowsAppSDKPackageVersion>
     <MicrosoftWindowsSDKBuildToolsPackageVersion>10.0.26100.8249</MicrosoftWindowsSDKBuildToolsPackageVersion>

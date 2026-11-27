@@ -40,7 +40,7 @@ namespace Microsoft.Maui
 
 		internal IMauiContext? ApplicationContext => _applicationContext;
 
-		internal Stack? PlatformWindow { get; private set; }
+		internal Window? PlatformWindow { get; private set; }
 
 		/// <summary>Creates the MAUI application using the standard builder pipeline.</summary>
 		protected abstract MauiApp CreateMauiApp();
@@ -61,7 +61,7 @@ namespace Microsoft.Maui
 
 			EnsureInitialized();
 
-			var platformWindow = new Stack();
+			var platformWindow = new Window();
 			platformWindow.SetWidthPercent(1);
 			platformWindow.SetHeightPercent(1);
 			PlatformWindow = platformWindow;

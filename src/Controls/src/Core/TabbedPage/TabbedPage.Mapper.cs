@@ -1,4 +1,4 @@
-﻿#nullable disable
+#nullable disable
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -28,7 +28,7 @@ namespace Microsoft.Maui.Controls
 
 #endif
 
-#if WINDOWS || ANDROID || TIZEN
+#if WINDOWS || ANDROID || TIZEN || HARMONYOS
 			TabbedViewHandler.PlatformViewFactory = OnCreatePlatformView;
 #endif
 

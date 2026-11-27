@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 namespace Microsoft.Maui.Handlers
 {
 	public partial class PageHandler : ContentViewHandler, IPageHandler
@@ -6,7 +6,7 @@ namespace Microsoft.Maui.Handlers
 		public static new IPropertyMapper<IContentView, IPageHandler> Mapper =
 			new PropertyMapper<IContentView, IPageHandler>(ContentViewHandler.Mapper)
 			{
-#if IOS || TIZEN
+#if IOS || TIZEN || HARMONYOS
 				[nameof(IContentView.Background)] = MapBackground,
 #if IOS
 				[nameof(IiOSPageSpecifics.IsHomeIndicatorAutoHidden)] = MapHomeIndicatorAutoHidden,

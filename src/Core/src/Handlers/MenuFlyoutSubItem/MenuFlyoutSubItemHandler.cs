@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 #if IOS || MACCATALYST
@@ -9,6 +9,8 @@ using PlatformView = Android.Views.View;
 using PlatformView = Microsoft.UI.Xaml.Controls.MenuFlyoutSubItem;
 #elif TIZEN
 using PlatformView = Tizen.NUI.BaseComponents.View;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.MenuItemGroup;
 #elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN)
 using PlatformView = System.Object;
 #endif
@@ -19,12 +21,14 @@ namespace Microsoft.Maui.Handlers
 	{
 		public static IPropertyMapper<IMenuFlyoutSubItem, IMenuFlyoutSubItemHandler> Mapper = new PropertyMapper<IMenuFlyoutSubItem, IMenuFlyoutSubItemHandler>(ElementMapper)
 		{
-#if WINDOWS
+#if WINDOWS || HARMONYOS
 			[nameof(IMenuFlyoutSubItem.Text)] = MapText,
+#endif
+#if WINDOWS
 			[nameof(IMenuFlyoutSubItem.KeyboardAccelerators)] = MapKeyboardAccelerators,
 			[nameof(IMenuFlyoutSubItem.Source)] = MapSource,
 #endif
-#if MACCATALYST || IOS || WINDOWS
+#if MACCATALYST || IOS || WINDOWS || HARMONYOS
 			[nameof(IMenuFlyoutSubItem.IsEnabled)] = MapIsEnabled,
 #endif
 		};

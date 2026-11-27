@@ -1,7 +1,9 @@
-﻿#if IOS || MACCATALYST
+#if IOS || MACCATALYST
 using PlatformView = UIKit.UIMenu;
 #elif WINDOWS
 using PlatformView = Microsoft.UI.Xaml.Controls.MenuFlyoutSeparator;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.Text;
 #elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS)
 using System;
 using PlatformView = System.Object;
@@ -35,7 +37,7 @@ namespace Microsoft.Maui.Handlers
 
 		}
 
-#if !WINDOWS && !IOS
+#if !WINDOWS && !IOS && !HARMONYOS
 		protected override PlatformView CreatePlatformElement()
 		{
 			throw new NotImplementedException();
