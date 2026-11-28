@@ -1,56 +1,43 @@
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using HarmonyOS.Bindings.NativeNode;
 using HarmonyOS.Interop;
 using Microsoft.Maui.Graphics;
 using Microsoft.Maui.Platform;
+using ArkButtonImagePosition = HarmonyOS.ArkUI.ButtonImagePosition;
+using ArkButtonView = HarmonyOS.ArkUI.ButtonView;
 
 namespace Microsoft.Maui.Handlers;
 
-public partial class ButtonHandler : ViewHandler<IButton, HarmonyOS.ArkUI.Flex>
+public partial class ButtonHandler : ViewHandler<IButton, ArkButtonView>
 {
 	bool _isPressed;
 	bool _nativeClickDispatched;
-	ButtonContentLayout _contentLayout = new(ButtonContentLayout.ImagePosition.Left, 10);
-	HarmonyOS.ArkUI.Text? _label;
-	HarmonyOS.ArkUI.Image? _image;
-	NativeChildTracker<HarmonyOS.Bindings.NativeNode.ArkUINodeBase>? _childTracker;
 
-	protected override HarmonyOS.ArkUI.Flex CreatePlatformView()
+	protected override ArkButtonView CreatePlatformView()
 	{
-		var flex = new HarmonyOS.ArkUI.Flex
-		{
-			Direction = ArkUI_FlexDirection.ARKUI_FLEX_DIRECTION_ROW,
-			AlignItems = ArkUI_ItemAlignment.ARKUI_ITEM_ALIGNMENT_CENTER,
-			JustifyContent = ArkUI_FlexAlignment.ARKUI_FLEX_ALIGNMENT_CENTER
-		};
-		flex.SetBackgroundColor(HarmonyControlDefaults.ButtonBackground.ToUint());
+		var button = new ArkButtonView();
+		button.SetBackgroundColor(HarmonyControlDefaults.ButtonBackground.ToUint());
 		var radius = HarmonyControlDefaults.ButtonCornerRadius;
-		flex.SetBorderRadius(radius, radius, radius, radius);
+		button.SetBorderRadius(radius, radius, radius, radius);
 		var padding = HarmonyControlDefaults.ButtonPadding;
-		flex.SetPaddingEdges((float)padding.Top, (float)padding.Right, (float)padding.Bottom, (float)padding.Left);
-		flex.SetHitTestBehavior(ArkUI_HitTestMode.ARKUI_HIT_TEST_MODE_DEFAULT);
+		button.SetPaddingEdges((float)padding.Top, (float)padding.Right, (float)padding.Bottom, (float)padding.Left);
+		button.SetHitTestBehavior(ArkUI_HitTestMode.ARKUI_HIT_TEST_MODE_DEFAULT);
 
-		_label = new HarmonyOS.ArkUI.Text
-		{
-			FontSize = (float)HarmonyControlDefaults.ButtonFontSize
-		};
-		_label.SetFontColor(HarmonyControlDefaults.ButtonTextColor);
-		_label.SetHitTestBehavior(ArkUI_HitTestMode.ARKUI_HIT_TEST_MODE_TRANSPARENT);
-		_childTracker = new NativeChildTracker<HarmonyOS.Bindings.NativeNode.ArkUINodeBase>(flex.AddChild, flex.RemoveAllChildren);
-		_childTracker.Add(_label);
-		return flex;
+		button.TextNode.FontSize = (float)HarmonyControlDefaults.ButtonFontSize;
+		button.TextNode.SetFontColor(HarmonyControlDefaults.ButtonTextColor);
+		button.SetContentLayout(ArkButtonImagePosition.Left, 10f);
+		return button;
 	}
 
-	protected override void ConnectHandler(HarmonyOS.ArkUI.Flex platformView)
+	protected override void ConnectHandler(ArkButtonView platformView)
 	{
 		base.ConnectHandler(platformView);
 		platformView.SubscribeEvent(ArkUI_NodeEventType.NODE_ON_CLICK, OnClick);
 		platformView.SubscribeEvent(ArkUI_NodeEventType.NODE_TOUCH_EVENT, OnTouch);
 	}
 
-	protected override void DisconnectHandler(HarmonyOS.ArkUI.Flex platformView)
+	protected override void DisconnectHandler(ArkButtonView platformView)
 	{
 		platformView.UnsubscribeEvent(ArkUI_NodeEventType.NODE_ON_CLICK, OnClick);
 		platformView.UnsubscribeEvent(ArkUI_NodeEventType.NODE_TOUCH_EVENT, OnTouch);
@@ -84,45 +71,46 @@ public partial class ButtonHandler : ViewHandler<IButton, HarmonyOS.ArkUI.Flex>
 
 	public void SetText(string? text)
 	{
-		if (_label is not null)
-			_label.Content = text ?? string.Empty;
+		if (((IElementHandler)this).PlatformView is ArkButtonView buttonView)
+			buttonView.TextNode.Content = text ?? string.Empty;
 	}
 
 	public void SetLineBreakMode(LineBreakMode lineBreakMode)
 	{
-		if (_label is null)
+		if (((IElementHandler)this).PlatformView is not ArkButtonView buttonView)
 			return;
 
-		_label.SetMaxLines(lineBreakMode switch
+		var label = buttonView.TextNode;
+		label.SetMaxLines(lineBreakMode switch
 		{
 			LineBreakMode.NoWrap or LineBreakMode.HeadTruncation or
 			LineBreakMode.MiddleTruncation or LineBreakMode.TailTruncation => 1,
 			_ => 0
 		});
-		_label.SetEllipsisMode(lineBreakMode switch
+		label.SetEllipsisMode((int)(lineBreakMode switch
 		{
 			LineBreakMode.HeadTruncation => ArkUI_EllipsisMode.ARKUI_ELLIPSIS_MODE_START,
 			LineBreakMode.MiddleTruncation => ArkUI_EllipsisMode.ARKUI_ELLIPSIS_MODE_CENTER,
 			_ => ArkUI_EllipsisMode.ARKUI_ELLIPSIS_MODE_END
-		});
+		}));
 	}
 
 	public static void MapTextColor(IButtonHandler handler, ITextStyle button)
 	{
-		if (handler is ButtonHandler { _label: { } label })
-			label.SetFontColor(button.TextColor ?? HarmonyControlDefaults.ButtonTextColor);
+		if (handler is ButtonHandler buttonHandler)
+			buttonHandler.PlatformView.TextNode.SetFontColor(button.TextColor ?? HarmonyControlDefaults.ButtonTextColor);
 	}
 
 	public static void MapFont(IButtonHandler handler, ITextStyle button)
 	{
-		if (handler is ButtonHandler { _label: { } label })
-			label.UpdateFont(button, handler.GetRequiredService<IFontManager>(), HarmonyControlDefaults.ButtonFontSize);
+		if (handler is ButtonHandler buttonHandler)
+			buttonHandler.PlatformView.TextNode.UpdateFont(button, handler.GetRequiredService<IFontManager>(), HarmonyControlDefaults.ButtonFontSize);
 	}
 
 	public static void MapCharacterSpacing(IButtonHandler handler, ITextStyle button)
 	{
-		if (handler is ButtonHandler { _label: { } label })
-			label.SetLetterSpacing((float)button.CharacterSpacing);
+		if (handler is ButtonHandler buttonHandler)
+			buttonHandler.PlatformView.TextNode.SetLetterSpacing((float)button.CharacterSpacing);
 	}
 
 	public static void MapPadding(IButtonHandler handler, IButton button)
@@ -158,51 +146,14 @@ public partial class ButtonHandler : ViewHandler<IButton, HarmonyOS.ArkUI.Flex>
 
 	public void UpdateContentLayout(ButtonContentLayout contentLayout)
 	{
-		_contentLayout = contentLayout;
-		ApplyContentLayout();
-	}
-
-	void ApplyContentLayout()
-	{
-		var contentLayout = _contentLayout;
-		if (_image is null || _label is null)
-			return;
-
-		var spacing = (float)Math.Max(contentLayout.Spacing, 0);
-		var children = new List<HarmonyOS.Bindings.NativeNode.ArkUINodeBase>();
-		_label.SetMarginEdges(0, 0, 0, 0);
-		_image.SetMarginEdges(0, 0, 0, 0);
-
-		if (contentLayout.Position == ButtonContentLayout.ImagePosition.Left)
+		var position = contentLayout.Position switch
 		{
-			_image.SetMarginEdges(0, spacing, 0, 0);
-			children.Add(_image);
-			children.Add(_label);
-			PlatformView.Direction = ArkUI_FlexDirection.ARKUI_FLEX_DIRECTION_ROW;
-		}
-		else if (contentLayout.Position == ButtonContentLayout.ImagePosition.Right)
-		{
-			_label.SetMarginEdges(0, spacing, 0, 0);
-			children.Add(_label);
-			children.Add(_image);
-			PlatformView.Direction = ArkUI_FlexDirection.ARKUI_FLEX_DIRECTION_ROW;
-		}
-		else if (contentLayout.Position == ButtonContentLayout.ImagePosition.Top)
-		{
-			_image.SetMarginEdges(0, 0, spacing, 0);
-			children.Add(_image);
-			children.Add(_label);
-			PlatformView.Direction = ArkUI_FlexDirection.ARKUI_FLEX_DIRECTION_COLUMN;
-		}
-		else
-		{
-			_label.SetMarginEdges(0, 0, spacing, 0);
-			children.Add(_label);
-			children.Add(_image);
-			PlatformView.Direction = ArkUI_FlexDirection.ARKUI_FLEX_DIRECTION_COLUMN;
-		}
-
-		_childTracker?.Replace(children);
+			ButtonContentLayout.ImagePosition.Top => ArkButtonImagePosition.Top,
+			ButtonContentLayout.ImagePosition.Right => ArkButtonImagePosition.Right,
+			ButtonContentLayout.ImagePosition.Bottom => ArkButtonImagePosition.Bottom,
+			_ => ArkButtonImagePosition.Left,
+		};
+		PlatformView.SetContentLayout(position, (float)contentLayout.Spacing);
 	}
 
 	void OnClick(ArkUINodeEvent _)
@@ -256,13 +207,11 @@ public partial class ButtonHandler : ViewHandler<IButton, HarmonyOS.ArkUI.Flex>
 
 	void SetImageSource(MauiImageSource? platformImage)
 	{
-		_image ??= new HarmonyOS.ArkUI.Image();
-		_image.SetHitTestBehavior(ArkUI_HitTestMode.ARKUI_HIT_TEST_MODE_TRANSPARENT);
-		_image.SetVisibility(platformImage?.ResourceUrl is null
+		PlatformView.ImageNode.SetVisibility(platformImage?.ResourceUrl is null
 			? ArkUI_Visibility.ARKUI_VISIBILITY_NONE
 			: ArkUI_Visibility.ARKUI_VISIBILITY_VISIBLE);
-		_image.Src = platformImage?.ResourceUrl ?? string.Empty;
-		ApplyContentLayout();
+		PlatformView.ImageNode.Src = platformImage?.ResourceUrl ?? string.Empty;
+		PlatformView.SetImageIncluded(true);
 	}
 
 	static ArkUI_FontWeight ToPlatformFontWeight(FontWeight weight) =>

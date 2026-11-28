@@ -1,86 +1,149 @@
-using System.Diagnostics.CodeAnalysis;
+using HarmonyOS.Bindings.NativeNode;
 using Microsoft.Maui.Graphics;
-using Microsoft.Maui.Platform;
-using ArkShapeView = HarmonyOS.ArkUI.ShapeView;
+using Microsoft.Maui.Graphics.Platform;
+using ArkCustomDrawNode = HarmonyOS.ArkUI.ArkCustomDrawNode;
 
 namespace Microsoft.Maui.Handlers;
 
-public partial class ShapeViewHandler : ViewHandler<IShapeView, ArkShapeView>
+public partial class ShapeViewHandler : ViewHandler<IShapeView, ArkCustomDrawNode>
 {
-	protected override ArkShapeView CreatePlatformView() => new();
+	readonly ShapeDrawable _drawable = new();
+	PlatformCanvas? _canvas;
+	Paint? _background;
+	FlowDirection _flowDirection;
+
+	protected override ArkCustomDrawNode CreatePlatformView()
+	{
+		var node = new ArkCustomDrawNode();
+		_canvas = new PlatformCanvas();
+		node.SetDrawCallback(Draw);
+		return node;
+	}
+
+	protected override void ConnectHandler(ArkCustomDrawNode platformView)
+	{
+		base.ConnectHandler(platformView);
+		_canvas ??= new PlatformCanvas();
+		_background = VirtualView.Background;
+		_flowDirection = ResolveFlowDirection(VirtualView);
+		_drawable.UpdateShapeView(VirtualView);
+		platformView.Invalidate();
+	}
+
+	protected override void DisconnectHandler(ArkCustomDrawNode platformView)
+	{
+		platformView.SetDrawCallback(null);
+		_canvas?.Dispose();
+		_canvas = null;
+		base.DisconnectHandler(platformView);
+	}
+
+	void Draw(OHDrawingCanvas nativeCanvas, float width, float height)
+	{
+		if (_canvas is not { } canvas)
+			return;
+
+		canvas.Canvas = nativeCanvas;
+		canvas.Save();
+		try
+		{
+			canvas.ClipRectangle(0, 0, width, height);
+			canvas.FillColor = _background?.ToColor() ?? Colors.Transparent;
+
+			if (_flowDirection == FlowDirection.RightToLeft)
+			{
+				// Mirror the complete shape, including its aspect-adjusted path and render transform.
+				canvas.Translate(width, 0);
+				canvas.Scale(-1, 1);
+			}
+
+			_drawable.Draw(canvas, new RectF(0, 0, width, height));
+		}
+		finally
+		{
+			canvas.Restore();
+			canvas.Unbind();
+		}
+	}
+
+	void UpdateFill(IShapeView shapeView) => InvalidateShape();
+
+	void UpdateCornerRadius(IShapeView shapeView) => InvalidateShape();
+
+	void InvalidateShape() => PlatformView?.Invalidate();
+
+	static void InvalidateShape(IShapeViewHandler handler)
+	{
+		if (handler is ShapeViewHandler h)
+			h.InvalidateShape();
+	}
 
 	public static void MapBackground(IShapeViewHandler handler, IShapeView shapeView)
 	{
-		if (shapeView.Background is { } background)
-			handler.PlatformView.UpdateBackground(background);
-		else
-			handler.PlatformView.SetFillColor(Colors.Transparent.ToUint());
+		if (handler is ShapeViewHandler h)
+			h._background = shapeView.Background;
+		InvalidateShape(handler);
 	}
-
-	internal static void MapFlowDirection(IShapeViewHandler handler, IShapeView shapeView) { }
 
 	public static void MapShape(IShapeViewHandler handler, IShapeView shapeView)
 	{
-		UpdateFill(handler, shapeView);
-		UpdateCornerRadius(handler, shapeView);
+		if (handler is ShapeViewHandler h)
+			h._drawable.UpdateShapeView(shapeView);
+		InvalidateShape(handler);
 	}
 
-	public static void MapAspect(IShapeViewHandler handler, IShapeView shapeView) { }
-
-	public static void MapFill(IShapeViewHandler handler, IShapeView shapeView) =>
-		UpdateFill(handler, shapeView);
-
-	public static void MapStroke(IShapeViewHandler handler, IShapeView shapeView)
+	public static void MapAspect(IShapeViewHandler handler, IShapeView shapeView)
 	{
-		if (shapeView.Stroke is SolidPaint solid && solid.Color is not null)
-			handler.PlatformView.SetStrokeColor(solid.Color.ToUint());
-		else
-			handler.PlatformView.SetStrokeColor(Colors.Transparent.ToUint());
+		if (handler is ShapeViewHandler h)
+		{
+			// Shape.PathForBounds applies Fill/Uniform/UniformToFill to the generated path.
+			h._drawable.UpdateShapeView(shapeView);
+		}
+		InvalidateShape(handler);
 	}
 
-	public static void MapStrokeThickness(IShapeViewHandler handler, IShapeView shapeView) =>
-		handler.PlatformView.SetStrokeThickness(shapeView.StrokeThickness > 0 ? (float)shapeView.StrokeThickness : 0f);
-
-	public static void MapStrokeDashPattern(IShapeViewHandler handler, IShapeView shapeView) { }
-	public static void MapStrokeDashOffset(IShapeViewHandler handler, IShapeView shapeView) { }
-	public static void MapStrokeLineCap(IShapeViewHandler handler, IShapeView shapeView) { }
-	public static void MapStrokeLineJoin(IShapeViewHandler handler, IShapeView shapeView) { }
-	public static void MapStrokeMiterLimit(IShapeViewHandler handler, IShapeView shapeView) { }
-
-	static void UpdateFill(IShapeViewHandler handler, IShapeView shapeView)
+	public static void MapFill(IShapeViewHandler handler, IShapeView shapeView)
 	{
-		if (shapeView.Fill is { } fill)
-			handler.PlatformView.UpdateBackground(fill);
-		else
-			handler.PlatformView.SetFillColor(Colors.Transparent.ToUint());
+		if (handler is ShapeViewHandler h)
+			h.UpdateFill(shapeView);
 	}
 
-	[UnconditionalSuppressMessage("Trimming", "IL2075",
-		Justification = "CornerRadius is a public bindable property on Controls preserved by MAUI XAML and handler activation roots.")]
-	static void UpdateCornerRadius(IShapeViewHandler handler, IShapeView shapeView)
+	public static void MapCornerRadius(IShapeViewHandler handler, IShapeView shapeView)
 	{
-		// BoxView is a Controls type and cannot be referenced from Core. Its public
-		// CornerRadius is nevertheless part of the shape changed through MapShape.
-		var radius = shapeView.GetType().GetProperty("CornerRadius")?.GetValue(shapeView);
-		if (radius is CornerRadius cornerRadius)
+		if (handler is ShapeViewHandler h)
+			h.UpdateCornerRadius(shapeView);
+	}
+
+	public static void MapStroke(IShapeViewHandler handler, IShapeView shapeView) => InvalidateShape(handler);
+	public static void MapStrokeThickness(IShapeViewHandler handler, IShapeView shapeView) => InvalidateShape(handler);
+	public static void MapStrokeDashPattern(IShapeViewHandler handler, IShapeView shapeView) => InvalidateShape(handler);
+	public static void MapStrokeDashOffset(IShapeViewHandler handler, IShapeView shapeView) => InvalidateShape(handler);
+	public static void MapStrokeLineCap(IShapeViewHandler handler, IShapeView shapeView) => InvalidateShape(handler);
+	public static void MapStrokeLineJoin(IShapeViewHandler handler, IShapeView shapeView) => InvalidateShape(handler);
+	public static void MapStrokeMiterLimit(IShapeViewHandler handler, IShapeView shapeView) => InvalidateShape(handler);
+
+	public static void MapFlowDirection(IShapeViewHandler handler, IShapeView shapeView)
+	{
+		if (handler is ShapeViewHandler h)
 		{
-			handler.PlatformView.SetCornerRadius(
-				(float)cornerRadius.TopLeft,
-				(float)cornerRadius.TopRight,
-				(float)cornerRadius.BottomLeft,
-				(float)cornerRadius.BottomRight);
+			h._flowDirection = ResolveFlowDirection(shapeView);
+			handler.PlatformView?.SetLayoutDirection(h._flowDirection == FlowDirection.RightToLeft
+				? ArkUI_Direction.ARKUI_DIRECTION_RTL
+				: ArkUI_Direction.ARKUI_DIRECTION_LTR);
 		}
-		else if (radius is float singleRadius)
+		InvalidateShape(handler);
+	}
+
+	static FlowDirection ResolveFlowDirection(IView view)
+	{
+		IElement? current = view;
+		while (current is IView currentView)
 		{
-			handler.PlatformView.SetCornerRadius(singleRadius);
+			if (currentView.FlowDirection != FlowDirection.MatchParent)
+				return currentView.FlowDirection;
+			current = current.Parent;
 		}
-		else if (radius is double doubleRadius)
-		{
-			handler.PlatformView.SetCornerRadius((float)doubleRadius);
-		}
-		else
-		{
-			handler.PlatformView.SetCornerRadius(0f);
-		}
+
+		return FlowDirection.LeftToRight;
 	}
 }

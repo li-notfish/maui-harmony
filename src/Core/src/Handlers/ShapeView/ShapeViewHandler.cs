@@ -7,7 +7,7 @@ using PlatformView = Microsoft.Maui.Graphics.Win2D.W2DGraphicsView;
 #elif TIZEN
 using PlatformView = Microsoft.Maui.Platform.MauiShapeView;
 #elif HARMONYOS
-using PlatformView = HarmonyOS.ArkUI.ShapeView;
+using PlatformView = HarmonyOS.ArkUI.ArkCustomDrawNode;
 #elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN)
 using PlatformView = System.Object;
 #endif

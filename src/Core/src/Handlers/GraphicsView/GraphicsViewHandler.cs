@@ -1,7 +1,9 @@
-﻿#nullable enable
+#nullable enable
 #if __IOS__ || MACCATALYST || MONOANDROID || WINDOWS || TIZEN
 #define PLATFORM
 using PlatformView = Microsoft.Maui.Platform.PlatformTouchGraphicsView;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.ArkCustomDrawNode;
 #else
 using PlatformView = System.Object;
 #endif
@@ -42,14 +44,18 @@ namespace Microsoft.Maui.Handlers
 
 		protected override void ConnectHandler(PlatformView platformView)
 		{
-#if PLATFORM
+#if HARMONYOS
+			ConnectVirtualView(platformView);
+#elif PLATFORM
 			platformView.Connect(VirtualView);
 #endif
 			base.ConnectHandler(platformView);
 		}
 		protected override void DisconnectHandler(PlatformView platformView)
 		{
-#if PLATFORM
+#if HARMONYOS
+			DisconnectVirtualView(platformView);
+#elif PLATFORM
 			platformView.Disconnect();
 #endif
 			base.DisconnectHandler(platformView);

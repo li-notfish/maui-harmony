@@ -1,4 +1,18 @@
-﻿using System;
+#if __IOS__ || MACCATALYST
+using PlatformView = WebKit.WKWebView;
+#elif ANDROID
+using PlatformView = Android.Webkit.WebView;
+#elif WINDOWS
+using PlatformView = Microsoft.UI.Xaml.Controls.WebView2;
+#elif TIZEN
+using PlatformView = Tizen.NUI.BaseComponents.WebView;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.Bindings.Web.ArkWebViewHost;
+#elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN && !HARMONYOS)
+using PlatformView = System.Object;
+#endif
+
+using System;
 using System.Linq;
 using System.Runtime.Versioning;
 using Microsoft.AspNetCore.Components.WebView;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading.Tasks;
 #if WEBVIEW2_WINFORMS
 using Microsoft.Web.WebView2.Core;
@@ -15,6 +15,8 @@ using AWebView = Android.Webkit.WebView;
 using WebKit;
 #elif TIZEN
 using TWebView = Tizen.NUI.BaseComponents.WebView;
+#elif HARMONYOS
+using ArkWebViewHost = HarmonyOS.Bindings.Web.ArkWebViewHost;
 #endif
 
 namespace Microsoft.AspNetCore.Components.WebView
@@ -46,6 +48,9 @@ namespace Microsoft.AspNetCore.Components.WebView
 		/// Gets the <see cref="TWebView"/> instance that was initialized.
 		/// </summary>
 		public TWebView WebView { get; internal set; }
+#elif HARMONYOS
+		/// <summary>Gets the ArkWeb host that was initialized.</summary>
+		public ArkWebViewHost WebView { get; internal set; }
 #endif
 	}
 }

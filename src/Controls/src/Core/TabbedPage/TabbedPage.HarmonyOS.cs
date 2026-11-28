@@ -39,7 +39,7 @@ public partial class TabbedPage
 		return root;
 	}
 
-	static ArkUINodeBase? OnCreatePlatformView(ViewHandler<ITabbedView, ArkUINodeBase> handler) =>
+	static ArkTabbedView? OnCreatePlatformView(ViewHandler<ITabbedView, ArkTabbedView> handler) =>
 		handler.VirtualView is TabbedPage tabbedPage ? tabbedPage.CreatePlatformView() : null;
 
 	partial void OnHandlerChangingPartial(HandlerChangingEventArgs args)

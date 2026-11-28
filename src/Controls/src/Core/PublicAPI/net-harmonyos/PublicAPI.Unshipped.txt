@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 Microsoft.Maui.Controls.AbsoluteLayout
 Microsoft.Maui.Controls.AbsoluteLayout.AbsoluteLayout() -> void
 ~Microsoft.Maui.Controls.AbsoluteLayout.GetLayoutBounds(Microsoft.Maui.IView view) -> Microsoft.Maui.Graphics.Rect
@@ -4261,6 +4261,8 @@ Microsoft.Maui.Controls.UriImageSource.UriImageSource() -> void
 Microsoft.Maui.Controls.UriTypeConverter
 Microsoft.Maui.Controls.UriTypeConverter.UriTypeConverter() -> void
 Microsoft.Maui.Controls.UrlWebViewSource
+~Microsoft.Maui.Controls.UrlWebViewSource.Headers.get -> System.Collections.Generic.IDictionary<string, string>
+~Microsoft.Maui.Controls.UrlWebViewSource.Headers.set -> void
 ~Microsoft.Maui.Controls.UrlWebViewSource.Url.get -> string
 ~Microsoft.Maui.Controls.UrlWebViewSource.Url.set -> void
 Microsoft.Maui.Controls.UrlWebViewSource.UrlWebViewSource() -> void
@@ -5559,6 +5561,7 @@ static Microsoft.Maui.Controls.Handlers.Compatibility.ViewCellRenderer.MapView(M
 static Microsoft.Maui.Controls.Handlers.Compatibility.ViewCellRenderer.Mapper -> Microsoft.Maui.PropertyMapper<Microsoft.Maui.Controls.ViewCell!, Microsoft.Maui.Controls.Handlers.Compatibility.ViewCellRenderer!>!
 static Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler.MapCurrentItem(Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler! handler, Microsoft.Maui.Controls.CarouselView! view) -> void
 static Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler.MapIsBounceEnabled(Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler! handler, Microsoft.Maui.Controls.CarouselView! view) -> void
+static Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler.MapItemsLayout(Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler! handler, Microsoft.Maui.Controls.CarouselView! view) -> void
 static Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler.MapIsSwipeEnabled(Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler! handler, Microsoft.Maui.Controls.CarouselView! view) -> void
 static Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler.MapItems(Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler! handler, Microsoft.Maui.Controls.CarouselView! view) -> void
 static Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler.MapLoop(Microsoft.Maui.Controls.Handlers.Items.CarouselViewHandler! handler, Microsoft.Maui.Controls.CarouselView! view) -> void
@@ -6356,6 +6359,7 @@ static Microsoft.Maui.Controls.VisibilityExtensions.ToVisibility(this bool isVis
 ~static Microsoft.Maui.Controls.VisualStateManager.GoToState(Microsoft.Maui.Controls.VisualElement visualElement, string name) -> bool
 ~static Microsoft.Maui.Controls.VisualStateManager.HasVisualStateGroups(this Microsoft.Maui.Controls.VisualElement element) -> bool
 ~static Microsoft.Maui.Controls.VisualStateManager.SetVisualStateGroups(Microsoft.Maui.Controls.VisualElement visualElement, Microsoft.Maui.Controls.VisualStateGroupList value) -> void
+~static Microsoft.Maui.Controls.WebView.MapCookies(Microsoft.Maui.Handlers.IWebViewHandler handler, Microsoft.Maui.Controls.WebView webView) -> void
 ~static Microsoft.Maui.Controls.WebViewSource.implicit operator Microsoft.Maui.Controls.WebViewSource(System.Uri url) -> Microsoft.Maui.Controls.WebViewSource
 ~static Microsoft.Maui.Controls.WebViewSource.implicit operator Microsoft.Maui.Controls.WebViewSource(string url) -> Microsoft.Maui.Controls.WebViewSource
 static Microsoft.Maui.Controls.Xaml.Diagnostics.BindingDiagnostics.BindingFailed -> System.EventHandler<Microsoft.Maui.Controls.Xaml.Diagnostics.BindingBaseErrorEventArgs>

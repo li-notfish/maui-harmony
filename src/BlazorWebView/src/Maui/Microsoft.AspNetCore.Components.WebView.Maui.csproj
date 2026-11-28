@@ -44,6 +44,7 @@
     <PackageReference Include="Microsoft.AspNetCore.Authorization" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebView" />
     <PackageReference Include="Microsoft.JSInterop" />
+    <PackageReference Include="HarmonyOS.Bindings" Condition="$(TargetFramework.Contains('-harmonyos'))" />
     <!-- The app-level MauiEnableAndroidWebViewDragDrop property controls provider registration, not this package dependency. -->
     <PackageReference Include="Xamarin.AndroidX.WebKit" Condition=" '$(TargetPlatformIdentifier)' == 'android' " />
   </ItemGroup>

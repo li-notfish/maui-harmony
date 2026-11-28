@@ -67,8 +67,8 @@
   </ItemGroup>
   <!-- HarmonyOS（非 HarmonyOS TFM 时移除平台文件） -->
   <ItemGroup Condition=" '$(_MauiTargetPlatformIsHarmonyOS)' != 'True' ">
-    <Compile Remove="**\**\*.HarmonyOS.cs" />
-    <None Include="**\**\*.HarmonyOS.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+    <Compile Remove="**\**\*.HarmonyOS.cs;**\**\*.harmonyos.cs" />
+    <None Include="**\**\*.HarmonyOS.cs;**\**\*.harmonyos.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
     <Compile Remove="**\HarmonyOS\**\*.cs" />
     <None Include="**\HarmonyOS\**\*.cs" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
   </ItemGroup>

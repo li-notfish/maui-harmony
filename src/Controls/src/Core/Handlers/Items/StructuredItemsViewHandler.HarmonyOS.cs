@@ -17,7 +17,10 @@ namespace Microsoft.Maui.Controls.Handlers.Items
 				handler.UpdateItems();
 		}
 
-		[MissingMapper]
-		public static void MapItemSizingStrategy(StructuredItemsViewHandler<TItemsView> handler, StructuredItemsView itemsView) { }
+		public static void MapItemSizingStrategy(StructuredItemsViewHandler<TItemsView> handler, StructuredItemsView itemsView)
+		{
+			if (handler is CollectionViewHandler collection)
+				collection.UpdateItemSizingStrategy();
+		}
 	}
 }

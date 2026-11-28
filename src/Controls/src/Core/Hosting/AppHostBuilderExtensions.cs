@@ -349,6 +349,7 @@ public static partial class AppHostBuilderExtensions
 #if HARMONYOS
 		NavigationPage.RemapForControls();
 		TabbedPage.RemapForControls();
+		WebView.RemapForControls();
 #else
 		DatePicker.RemapForControls();
 		RadioButton.RemapForControls();

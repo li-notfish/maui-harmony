@@ -1,4 +1,4 @@
-﻿#if __IOS__ || MACCATALYST
+#if __IOS__ || MACCATALYST
 using PlatformView = UIKit.UIButton;
 #elif MONOANDROID
 using PlatformView = Google.Android.Material.Button.MaterialButton;
@@ -7,7 +7,7 @@ using PlatformView = Microsoft.UI.Xaml.Controls.Button;
 #elif TIZEN
 using PlatformView = Tizen.UIExtensions.NUI.Button;
 #elif HARMONYOS
-using PlatformView = HarmonyOS.ArkUI.Flex;
+using PlatformView = HarmonyOS.ArkUI.ButtonView;
 #elif (NETSTANDARD || !PLATFORM) || (NET6_0_OR_GREATER && !IOS && !ANDROID && !TIZEN && !HARMONYOS)
 using PlatformView = System.Object;
 #endif

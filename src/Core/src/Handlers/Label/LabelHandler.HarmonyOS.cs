@@ -41,9 +41,29 @@ public partial class LabelHandler : ViewHandler<ILabel, ArkText>
 			_ => ArkUI_TextAlignment.ARKUI_TEXT_ALIGNMENT_START,
 		};
 
-	public static void MapVerticalTextAlignment(ILabelHandler handler, ILabel label) { }
+	public static void MapVerticalTextAlignment(ILabelHandler handler, ILabel label)
+	{
+		var alignment = label.VerticalTextAlignment switch
+		{
+			TextAlignment.Start => ArkUI_TextVerticalAlignment.ARKUI_TEXT_VERTICAL_ALIGNMENT_TOP,
+			TextAlignment.Center => ArkUI_TextVerticalAlignment.ARKUI_TEXT_VERTICAL_ALIGNMENT_CENTER,
+			TextAlignment.End => ArkUI_TextVerticalAlignment.ARKUI_TEXT_VERTICAL_ALIGNMENT_BOTTOM,
+			_ => ArkUI_TextVerticalAlignment.ARKUI_TEXT_VERTICAL_ALIGNMENT_BASELINE,
+		};
 
-	public static void MapTextDecorations(ILabelHandler handler, ILabel label) { }
+		handler.PlatformView?.SetTextVerticalAlignment(alignment);
+	}
+
+	public static void MapTextDecorations(ILabelHandler handler, ILabel label)
+	{
+		var decoration = label.TextDecorations.HasFlag(TextDecorations.Strikethrough)
+			? ArkUI_TextDecorationType.ARKUI_TEXT_DECORATION_TYPE_LINE_THROUGH
+			: label.TextDecorations.HasFlag(TextDecorations.Underline)
+				? ArkUI_TextDecorationType.ARKUI_TEXT_DECORATION_TYPE_UNDERLINE
+				: ArkUI_TextDecorationType.ARKUI_TEXT_DECORATION_TYPE_NONE;
+
+		handler.PlatformView?.SetTextDecoration(decoration);
+	}
 
 	public static void MapFont(ILabelHandler handler, ILabel label)
 	{
@@ -82,12 +102,12 @@ public partial class LabelHandler : ViewHandler<ILabel, ArkText>
 	{
 		var truncation = _lineBreakMode is LineBreakMode.HeadTruncation or LineBreakMode.MiddleTruncation or LineBreakMode.TailTruncation;
 		PlatformView.SetMaxLines(_lineBreakMode == LineBreakMode.NoWrap ? 1 : _maxLines >= 0 ? _maxLines : truncation ? 1 : int.MaxValue);
-		PlatformView.SetEllipsisMode(_lineBreakMode switch
+		PlatformView.SetEllipsisMode((int)(_lineBreakMode switch
 		{
 			LineBreakMode.HeadTruncation => ArkUI_EllipsisMode.ARKUI_ELLIPSIS_MODE_START,
 			LineBreakMode.MiddleTruncation => ArkUI_EllipsisMode.ARKUI_ELLIPSIS_MODE_CENTER,
 			_ => ArkUI_EllipsisMode.ARKUI_ELLIPSIS_MODE_END,
-		});
+		}));
 	}
 
 	static ArkUI_FontWeight ToPlatformFontWeight(FontWeight weight) =>

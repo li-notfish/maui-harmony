@@ -1,4 +1,4 @@
-﻿#nullable disable
+#nullable disable
 namespace Microsoft.Maui.Controls.Handlers.Items
 {
 	public partial class CarouselViewHandler
@@ -14,7 +14,7 @@ namespace Microsoft.Maui.Controls.Handlers.Items
 
 		public static PropertyMapper<CarouselView, CarouselViewHandler> Mapper = new(ItemsViewMapper)
 		{
-#if TIZEN || ANDROID
+#if TIZEN || ANDROID || HARMONYOS
 			[Controls.CarouselView.ItemsLayoutProperty.PropertyName] = MapItemsLayout,
 #endif
 #if IOS || MACCATALYST

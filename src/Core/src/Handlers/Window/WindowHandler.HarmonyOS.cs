@@ -1,7 +1,13 @@
 using System;
+using System.Threading.Tasks;
 using HarmonyOS.ArkUI;
+using HarmonyOS.Bindings.Hosting;
 using HarmonyOS.Bindings.NativeNode;
+using HarmonyOS.Interop;
 using Microsoft.Maui.Platform;
+using Microsoft.Maui.Devices;
+using SystemWindow = HarmonyOS.Bindings.Api.Window.Window;
+using WindowObject = HarmonyOS.Bindings.Api.Window.WindowObject;
 
 namespace Microsoft.Maui.Handlers
 {
@@ -13,10 +19,13 @@ namespace Microsoft.Maui.Handlers
 		ArkUINodeBase? _menuBar;
 		Column? _windowLayout;
 		Stack? _contentHost;
+		Task _systemWindowUpdate = Task.CompletedTask;
+		int _systemWindowGeneration;
 
 		protected override void ConnectHandler(HarmonyOS.ArkUI.Window platformView)
 		{
 			base.ConnectHandler(platformView);
+			_systemWindowGeneration++;
 
 			_windowLayout = new Column();
 			_windowLayout.SetWidthPercent(1f);
@@ -30,7 +39,8 @@ namespace Microsoft.Maui.Handlers
 
 		public static void MapTitle(IWindowHandler handler, IWindow window)
 		{
-			// The UIAbility owns the system title bar on HarmonyOS.
+			if (handler is WindowHandler windowHandler)
+				windowHandler.UpdateSystemWindow(systemWindow => systemWindow.SetWindowTitleAsync(window.Title ?? string.Empty));
 		}
 
 		public static void MapContent(IWindowHandler handler, IWindow window)
@@ -52,15 +62,87 @@ namespace Microsoft.Maui.Handlers
 			}
 		}
 
-		public static void MapX(IWindowHandler handler, IWindow view) { }
-		public static void MapY(IWindowHandler handler, IWindow view) { }
-		public static void MapWidth(IWindowHandler handler, IWindow view) { }
-		public static void MapHeight(IWindowHandler handler, IWindow view) { }
+		public static void MapX(IWindowHandler handler, IWindow window)
+		{
+			if (handler is WindowHandler windowHandler)
+				windowHandler.UpdateSystemWindow(async systemWindow =>
+				{
+					using var properties = systemWindow.GetWindowProperties();
+					using var rect = properties.WindowRect;
+					await systemWindow.MoveWindowToAsync(ToPhysicalPixels(window.X), rect.Top, moveConfiguration: null);
+				});
+		}
+
+		public static void MapY(IWindowHandler handler, IWindow window)
+		{
+			if (handler is WindowHandler windowHandler)
+				windowHandler.UpdateSystemWindow(async systemWindow =>
+				{
+					using var properties = systemWindow.GetWindowProperties();
+					using var rect = properties.WindowRect;
+					await systemWindow.MoveWindowToAsync(rect.Left, ToPhysicalPixels(window.Y), moveConfiguration: null);
+				});
+		}
+
+		public static void MapWidth(IWindowHandler handler, IWindow window)
+		{
+			if (handler is WindowHandler windowHandler)
+				windowHandler.UpdateSystemWindow(async systemWindow =>
+				{
+					using var properties = systemWindow.GetWindowProperties();
+					using var rect = properties.WindowRect;
+					await systemWindow.ResizeAsync(ToPhysicalPixels(window.Width), rect.Height);
+				});
+		}
+
+		public static void MapHeight(IWindowHandler handler, IWindow window)
+		{
+			if (handler is WindowHandler windowHandler)
+				windowHandler.UpdateSystemWindow(async systemWindow =>
+				{
+					using var properties = systemWindow.GetWindowProperties();
+					using var rect = properties.WindowRect;
+					await systemWindow.ResizeAsync(rect.Width, ToPhysicalPixels(window.Height));
+				});
+		}
+
+		static double ToPhysicalPixels(double value)
+		{
+			var density = DeviceDisplay.Current.MainDisplayInfo.Density;
+			return value * (density > 0 && !double.IsNaN(density) && !double.IsInfinity(density) ? density : 1d);
+		}
+
+		void UpdateSystemWindow(Func<WindowObject, Task> update)
+		{
+			_systemWindowUpdate = UpdateSystemWindowCore(_systemWindowUpdate, _systemWindowGeneration, update);
+		}
+
+		async Task UpdateSystemWindowCore(Task previous, int generation, Func<WindowObject, Task> update)
+		{
+			try
+			{
+				await previous;
+				if (generation != _systemWindowGeneration)
+					return;
+
+				var context = AbilityResourceAccess.GetAbilityContext();
+				if (context == IntPtr.Zero)
+					throw new InvalidOperationException("The HarmonyOS host did not export globalThis.abilityContext.");
+
+				using var systemWindow = await SystemWindow.GetLastWindowAsync(context);
+				if (generation == _systemWindowGeneration)
+					await update(systemWindow);
+			}
+			catch (Exception ex)
+			{
+				HiLog.Error("HarmonyHost", $"[Window] System window update failed: {ex}");
+			}
+		}
 
 		public static void MapRequestDisplayDensity(IWindowHandler handler, IWindow window, object? args)
 		{
 			if (args is DisplayDensityRequest request)
-				request.SetResult(1);
+				request.SetResult((float)DeviceDisplay.Current.MainDisplayInfo.Density);
 		}
 
 		void SetContent(IElement? content, IMauiContext context)
@@ -135,6 +217,7 @@ namespace Microsoft.Maui.Handlers
 		/// <inheritdoc/>
 		protected override void DisconnectHandler(HarmonyOS.ArkUI.Window platformView)
 		{
+			_systemWindowGeneration++;
 			DetachMenuBar();
 			DetachContent();
 

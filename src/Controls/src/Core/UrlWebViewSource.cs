@@ -1,5 +1,8 @@
 #nullable disable
 using System.ComponentModel;
+#if HARMONYOS
+using System.Collections.Generic;
+#endif
 
 namespace Microsoft.Maui.Controls
 {
@@ -21,10 +24,23 @@ namespace Microsoft.Maui.Controls
 			set { SetValue(UrlProperty, value); }
 		}
 
+#if HARMONYOS
+		/// <summary>Gets or sets the additional headers for the initial ArkWeb URL request.</summary>
+		/// <remarks>Header propagation on redirects and subresource requests follows ArkWeb.</remarks>
+		public IDictionary<string, string> Headers { get; set; } = new Dictionary<string, string>();
+#endif
+
 		/// <inheritdoc/>
 		[EditorBrowsable(EditorBrowsableState.Never)]
 		public override void Load(IWebViewDelegate renderer)
 		{
+#if HARMONYOS
+			if (Headers is { Count: > 0 } && renderer is IHarmonyWebViewDelegate harmonyRenderer)
+			{
+				harmonyRenderer.LoadUrl(Url, Headers);
+				return;
+			}
+#endif
 			renderer.LoadUrl(Url);
 		}
 	}

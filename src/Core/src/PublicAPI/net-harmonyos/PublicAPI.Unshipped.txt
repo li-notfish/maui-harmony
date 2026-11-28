@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 Microsoft.Maui.ActivationState
 Microsoft.Maui.ActivationState.ActivationState(Microsoft.Maui.IMauiContext! context) -> void
 Microsoft.Maui.ActivationState.ActivationState(Microsoft.Maui.IMauiContext! context, Microsoft.Maui.IPersistedState! state) -> void
@@ -351,9 +351,13 @@ Microsoft.Maui.Handlers.FlyoutViewHandler
 Microsoft.Maui.Handlers.FlyoutViewHandler.FlyoutViewHandler() -> void
 Microsoft.Maui.Handlers.FlyoutViewHandler.FlyoutViewHandler(Microsoft.Maui.IPropertyMapper? mapper) -> void
 Microsoft.Maui.Handlers.FlyoutViewHandler.FlyoutViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper) -> void
+Microsoft.Maui.Handlers.GraphicsViewHandler
+Microsoft.Maui.Handlers.GraphicsViewHandler.GraphicsViewHandler() -> void
+Microsoft.Maui.Handlers.GraphicsViewHandler.GraphicsViewHandler(Microsoft.Maui.IPropertyMapper? mapper) -> void
+Microsoft.Maui.Handlers.GraphicsViewHandler.GraphicsViewHandler(Microsoft.Maui.IPropertyMapper? mapper, Microsoft.Maui.CommandMapper? commandMapper) -> void
 Microsoft.Maui.Handlers.IButtonHandler
 Microsoft.Maui.Handlers.IButtonHandler.ImageSourceLoader.get -> Microsoft.Maui.Platform.ImageSourcePartLoader!
-Microsoft.Maui.Handlers.IButtonHandler.PlatformView.get -> HarmonyOS.ArkUI.Flex!
+Microsoft.Maui.Handlers.IButtonHandler.PlatformView.get -> HarmonyOS.ArkUI.ButtonView!
 Microsoft.Maui.Handlers.IButtonHandler.VirtualView.get -> Microsoft.Maui.IButton!
 Microsoft.Maui.Handlers.IContentViewHandler
 Microsoft.Maui.Handlers.IContentViewHandler.PlatformView.get -> HarmonyOS.ArkUI.ContentView!
@@ -361,6 +365,9 @@ Microsoft.Maui.Handlers.IContentViewHandler.VirtualView.get -> Microsoft.Maui.IC
 Microsoft.Maui.Handlers.IFlyoutViewHandler
 Microsoft.Maui.Handlers.IFlyoutViewHandler.PlatformView.get -> HarmonyOS.ArkUI.FlyoutView!
 Microsoft.Maui.Handlers.IFlyoutViewHandler.VirtualView.get -> Microsoft.Maui.IFlyoutView!
+Microsoft.Maui.Handlers.IGraphicsViewHandler
+Microsoft.Maui.Handlers.IGraphicsViewHandler.PlatformView.get -> HarmonyOS.ArkUI.ArkCustomDrawNode!
+Microsoft.Maui.Handlers.IGraphicsViewHandler.VirtualView.get -> Microsoft.Maui.IGraphicsView!
 Microsoft.Maui.Handlers.ILabelHandler
 Microsoft.Maui.Handlers.ILabelHandler.PlatformView.get -> HarmonyOS.ArkUI.Text!
 Microsoft.Maui.Handlers.ILabelHandler.VirtualView.get -> Microsoft.Maui.ILabel!
@@ -403,10 +410,13 @@ Microsoft.Maui.Handlers.INavigationViewHandler.PlatformView.get -> HarmonyOS.Ark
 Microsoft.Maui.Handlers.INavigationViewHandler.VirtualView.get -> Microsoft.Maui.IStackNavigationView!
 Microsoft.Maui.Handlers.IPageHandler
 Microsoft.Maui.Handlers.IShapeViewHandler
-Microsoft.Maui.Handlers.IShapeViewHandler.PlatformView.get -> HarmonyOS.ArkUI.ShapeView!
+Microsoft.Maui.Handlers.IShapeViewHandler.PlatformView.get -> HarmonyOS.ArkUI.ArkCustomDrawNode!
 Microsoft.Maui.Handlers.IShapeViewHandler.VirtualView.get -> Microsoft.Maui.IShapeView!
 Microsoft.Maui.Handlers.ITabbedViewHandler
 Microsoft.Maui.Handlers.ITabbedViewHandler.VirtualView.get -> Microsoft.Maui.ITabbedView!
+Microsoft.Maui.Handlers.IWebViewHandler
+Microsoft.Maui.Handlers.IWebViewHandler.PlatformView.get -> HarmonyOS.Bindings.Web.ArkWebViewHost!
+Microsoft.Maui.Handlers.IWebViewHandler.VirtualView.get -> Microsoft.Maui.IWebView!
 Microsoft.Maui.Handlers.IWindowHandler
 Microsoft.Maui.Handlers.IWindowHandler.PlatformView.get -> HarmonyOS.ArkUI.Window!
 Microsoft.Maui.Handlers.IWindowHandler.VirtualView.get -> Microsoft.Maui.IWindow!
@@ -515,6 +525,11 @@ Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>
 Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.PlatformView.get -> TPlatformView!
 Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.ViewHandler(Microsoft.Maui.IPropertyMapper! mapper, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
 Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.VirtualView.get -> TVirtualView!
+Microsoft.Maui.Handlers.WebViewHandler
+Microsoft.Maui.Handlers.WebViewHandler.LoadHtml(string? html, string? baseUrl) -> void
+Microsoft.Maui.Handlers.WebViewHandler.LoadUrl(string? url) -> void
+Microsoft.Maui.Handlers.WebViewHandler.WebViewHandler() -> void
+Microsoft.Maui.Handlers.WebViewHandler.WebViewHandler(Microsoft.Maui.IPropertyMapper? mapper = null, Microsoft.Maui.CommandMapper? commandMapper = null) -> void
 Microsoft.Maui.Handlers.WindowHandler
 Microsoft.Maui.Handlers.WindowHandler.WindowHandler() -> void
 Microsoft.Maui.Handlers.WindowHandler.WindowHandler(Microsoft.Maui.IPropertyMapper? mapper) -> void
@@ -1784,9 +1799,9 @@ override Microsoft.Maui.GridLength.Equals(object? obj) -> bool
 override Microsoft.Maui.GridLength.GetHashCode() -> int
 override Microsoft.Maui.GridLength.ToString() -> string!
 override Microsoft.Maui.Handlers.ApplicationHandler.CreatePlatformElement() -> Microsoft.Maui.MauiApplication!
-override Microsoft.Maui.Handlers.ButtonHandler.ConnectHandler(HarmonyOS.ArkUI.Flex! platformView) -> void
-override Microsoft.Maui.Handlers.ButtonHandler.CreatePlatformView() -> HarmonyOS.ArkUI.Flex!
-override Microsoft.Maui.Handlers.ButtonHandler.DisconnectHandler(HarmonyOS.ArkUI.Flex! platformView) -> void
+override Microsoft.Maui.Handlers.ButtonHandler.ConnectHandler(HarmonyOS.ArkUI.ButtonView! platformView) -> void
+override Microsoft.Maui.Handlers.ButtonHandler.CreatePlatformView() -> HarmonyOS.ArkUI.ButtonView!
+override Microsoft.Maui.Handlers.ButtonHandler.DisconnectHandler(HarmonyOS.ArkUI.ButtonView! platformView) -> void
 override Microsoft.Maui.Handlers.ContentViewHandler.CreatePlatformView() -> HarmonyOS.ArkUI.ContentView!
 override Microsoft.Maui.Handlers.ContentViewHandler.DisconnectHandler(HarmonyOS.ArkUI.ContentView! platformView) -> void
 override Microsoft.Maui.Handlers.ContextFlyoutItemHandlerUpdate.Equals(object? obj) -> bool
@@ -1795,6 +1810,9 @@ override Microsoft.Maui.Handlers.ContextFlyoutItemHandlerUpdate.ToString() -> st
 override Microsoft.Maui.Handlers.FlyoutViewHandler.ConnectHandler(HarmonyOS.ArkUI.FlyoutView! platformView) -> void
 override Microsoft.Maui.Handlers.FlyoutViewHandler.CreatePlatformView() -> HarmonyOS.ArkUI.FlyoutView!
 override Microsoft.Maui.Handlers.FlyoutViewHandler.DisconnectHandler(HarmonyOS.ArkUI.FlyoutView! platformView) -> void
+override Microsoft.Maui.Handlers.GraphicsViewHandler.ConnectHandler(HarmonyOS.ArkUI.ArkCustomDrawNode! platformView) -> void
+override Microsoft.Maui.Handlers.GraphicsViewHandler.CreatePlatformView() -> HarmonyOS.ArkUI.ArkCustomDrawNode!
+override Microsoft.Maui.Handlers.GraphicsViewHandler.DisconnectHandler(HarmonyOS.ArkUI.ArkCustomDrawNode! platformView) -> void
 override Microsoft.Maui.Handlers.LabelHandler.CreatePlatformView() -> HarmonyOS.ArkUI.Text!
 override Microsoft.Maui.Handlers.LayoutHandlerUpdate.Equals(object? obj) -> bool
 override Microsoft.Maui.Handlers.LayoutHandlerUpdate.GetHashCode() -> int
@@ -1828,13 +1846,18 @@ override Microsoft.Maui.Handlers.NavigationViewHandler.DisconnectHandler(Harmony
 override Microsoft.Maui.Handlers.OpenWindowRequest.Equals(object? obj) -> bool
 override Microsoft.Maui.Handlers.OpenWindowRequest.GetHashCode() -> int
 override Microsoft.Maui.Handlers.OpenWindowRequest.ToString() -> string!
-override Microsoft.Maui.Handlers.ShapeViewHandler.CreatePlatformView() -> HarmonyOS.ArkUI.ShapeView!
-override Microsoft.Maui.Handlers.TabbedViewHandler.CreatePlatformView() -> HarmonyOS.Bindings.NativeNode.ArkUINodeBase!
+override Microsoft.Maui.Handlers.ShapeViewHandler.ConnectHandler(HarmonyOS.ArkUI.ArkCustomDrawNode! platformView) -> void
+override Microsoft.Maui.Handlers.ShapeViewHandler.CreatePlatformView() -> HarmonyOS.ArkUI.ArkCustomDrawNode!
+override Microsoft.Maui.Handlers.ShapeViewHandler.DisconnectHandler(HarmonyOS.ArkUI.ArkCustomDrawNode! platformView) -> void
+override Microsoft.Maui.Handlers.TabbedViewHandler.CreatePlatformView() -> HarmonyOS.ArkUI.TabbedView!
 override Microsoft.Maui.Handlers.ViewHandler.UpdateValue(string! property) -> void
 override Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.GetDesiredSize(double widthConstraint, double heightConstraint) -> Microsoft.Maui.Graphics.Size
 override Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.PlatformArrange(Microsoft.Maui.Graphics.Rect frame) -> void
 override Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.RemoveContainer() -> void
 override Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.SetupContainer() -> void
+override Microsoft.Maui.Handlers.WebViewHandler.ConnectHandler(HarmonyOS.Bindings.Web.ArkWebViewHost! platformView) -> void
+override Microsoft.Maui.Handlers.WebViewHandler.CreatePlatformView() -> HarmonyOS.Bindings.Web.ArkWebViewHost!
+override Microsoft.Maui.Handlers.WebViewHandler.DisconnectHandler(HarmonyOS.Bindings.Web.ArkWebViewHost! platformView) -> void
 override Microsoft.Maui.Handlers.WindowHandler.ConnectHandler(HarmonyOS.ArkUI.Window! platformView) -> void
 override Microsoft.Maui.Handlers.WindowHandler.CreatePlatformElement() -> HarmonyOS.ArkUI.Window!
 override Microsoft.Maui.Handlers.WindowHandler.DisconnectHandler(HarmonyOS.ArkUI.Window! platformView) -> void
@@ -1985,6 +2008,12 @@ static Microsoft.Maui.Handlers.FlyoutViewHandler.MapIsGestureEnabled(Microsoft.M
 static Microsoft.Maui.Handlers.FlyoutViewHandler.MapIsPresented(Microsoft.Maui.Handlers.IFlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! flyoutView) -> void
 static Microsoft.Maui.Handlers.FlyoutViewHandler.MapToolbar(Microsoft.Maui.Handlers.IFlyoutViewHandler! handler, Microsoft.Maui.IFlyoutView! flyoutView) -> void
 static Microsoft.Maui.Handlers.FlyoutViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IFlyoutView!, Microsoft.Maui.Handlers.IFlyoutViewHandler!>!
+static Microsoft.Maui.Handlers.GraphicsViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IGraphicsView!, Microsoft.Maui.Handlers.IGraphicsViewHandler!>!
+static Microsoft.Maui.Handlers.GraphicsViewHandler.MapBackground(Microsoft.Maui.Handlers.IGraphicsViewHandler! handler, Microsoft.Maui.IGraphicsView! graphicsView) -> void
+static Microsoft.Maui.Handlers.GraphicsViewHandler.MapDrawable(Microsoft.Maui.Handlers.IGraphicsViewHandler! handler, Microsoft.Maui.IGraphicsView! graphicsView) -> void
+static Microsoft.Maui.Handlers.GraphicsViewHandler.MapFlowDirection(Microsoft.Maui.Handlers.IGraphicsViewHandler! handler, Microsoft.Maui.IGraphicsView! graphicsView) -> void
+static Microsoft.Maui.Handlers.GraphicsViewHandler.MapInvalidate(Microsoft.Maui.Handlers.IGraphicsViewHandler! handler, Microsoft.Maui.IGraphicsView! graphicsView, object? arg) -> void
+static Microsoft.Maui.Handlers.GraphicsViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IGraphicsView!, Microsoft.Maui.Handlers.IGraphicsViewHandler!>!
 static Microsoft.Maui.Handlers.LabelHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.ILabel!, Microsoft.Maui.Handlers.ILabelHandler!>!
 static Microsoft.Maui.Handlers.LabelHandler.MapBackground(Microsoft.Maui.Handlers.ILabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
 static Microsoft.Maui.Handlers.LabelHandler.MapCharacterSpacing(Microsoft.Maui.Handlers.ILabelHandler! handler, Microsoft.Maui.ILabel! label) -> void
@@ -2054,7 +2083,9 @@ static Microsoft.Maui.Handlers.PageHandler.Mapper -> Microsoft.Maui.IPropertyMap
 static Microsoft.Maui.Handlers.ShapeViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IShapeView!, Microsoft.Maui.Handlers.IShapeViewHandler!>!
 static Microsoft.Maui.Handlers.ShapeViewHandler.MapAspect(Microsoft.Maui.Handlers.IShapeViewHandler! handler, Microsoft.Maui.IShapeView! shapeView) -> void
 static Microsoft.Maui.Handlers.ShapeViewHandler.MapBackground(Microsoft.Maui.Handlers.IShapeViewHandler! handler, Microsoft.Maui.IShapeView! shapeView) -> void
+static Microsoft.Maui.Handlers.ShapeViewHandler.MapCornerRadius(Microsoft.Maui.Handlers.IShapeViewHandler! handler, Microsoft.Maui.IShapeView! shapeView) -> void
 static Microsoft.Maui.Handlers.ShapeViewHandler.MapFill(Microsoft.Maui.Handlers.IShapeViewHandler! handler, Microsoft.Maui.IShapeView! shapeView) -> void
+static Microsoft.Maui.Handlers.ShapeViewHandler.MapFlowDirection(Microsoft.Maui.Handlers.IShapeViewHandler! handler, Microsoft.Maui.IShapeView! shapeView) -> void
 static Microsoft.Maui.Handlers.ShapeViewHandler.MapShape(Microsoft.Maui.Handlers.IShapeViewHandler! handler, Microsoft.Maui.IShapeView! shapeView) -> void
 static Microsoft.Maui.Handlers.ShapeViewHandler.MapStroke(Microsoft.Maui.Handlers.IShapeViewHandler! handler, Microsoft.Maui.IShapeView! shapeView) -> void
 static Microsoft.Maui.Handlers.ShapeViewHandler.MapStrokeDashOffset(Microsoft.Maui.Handlers.IShapeViewHandler! handler, Microsoft.Maui.IShapeView! shapeView) -> void
@@ -2105,15 +2136,25 @@ static Microsoft.Maui.Handlers.ViewHandler.ViewCommandMapper -> Microsoft.Maui.C
 static Microsoft.Maui.Handlers.ViewHandler.ViewMapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IView!, Microsoft.Maui.IViewHandler!>!
 static Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.PlatformViewFactory.get -> System.Func<Microsoft.Maui.Handlers.ViewHandler<TVirtualView!, TPlatformView!>!, TPlatformView!>?
 static Microsoft.Maui.Handlers.ViewHandler<TVirtualView, TPlatformView>.PlatformViewFactory.set -> void
+static Microsoft.Maui.Handlers.WebViewHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IWebView!, Microsoft.Maui.Handlers.IWebViewHandler!>!
+static Microsoft.Maui.Handlers.WebViewHandler.MapCookies(Microsoft.Maui.Handlers.IWebViewHandler! handler, Microsoft.Maui.IWebView! webView) -> void
+static Microsoft.Maui.Handlers.WebViewHandler.MapEval(Microsoft.Maui.Handlers.IWebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.Maui.Handlers.WebViewHandler.MapEvaluateJavaScriptAsync(Microsoft.Maui.Handlers.IWebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.Maui.Handlers.WebViewHandler.MapGoBack(Microsoft.Maui.Handlers.IWebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.Maui.Handlers.WebViewHandler.MapGoForward(Microsoft.Maui.Handlers.IWebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.Maui.Handlers.WebViewHandler.MapReload(Microsoft.Maui.Handlers.IWebViewHandler! handler, Microsoft.Maui.IWebView! webView, object? arg) -> void
+static Microsoft.Maui.Handlers.WebViewHandler.MapSource(Microsoft.Maui.Handlers.IWebViewHandler! handler, Microsoft.Maui.IWebView! webView) -> void
+static Microsoft.Maui.Handlers.WebViewHandler.MapUserAgent(Microsoft.Maui.Handlers.IWebViewHandler! handler, Microsoft.Maui.IWebView! webView) -> void
+static Microsoft.Maui.Handlers.WebViewHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IWebView!, Microsoft.Maui.Handlers.IWebViewHandler!>!
 static Microsoft.Maui.Handlers.WindowHandler.CommandMapper -> Microsoft.Maui.CommandMapper<Microsoft.Maui.IWindow!, Microsoft.Maui.Handlers.IWindowHandler!>!
 static Microsoft.Maui.Handlers.WindowHandler.MapContent(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! window) -> void
-static Microsoft.Maui.Handlers.WindowHandler.MapHeight(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! view) -> void
+static Microsoft.Maui.Handlers.WindowHandler.MapHeight(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! window) -> void
 static Microsoft.Maui.Handlers.WindowHandler.MapMenuBar(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! window) -> void
 static Microsoft.Maui.Handlers.WindowHandler.MapRequestDisplayDensity(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! window, object? args) -> void
 static Microsoft.Maui.Handlers.WindowHandler.MapTitle(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! window) -> void
-static Microsoft.Maui.Handlers.WindowHandler.MapWidth(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! view) -> void
-static Microsoft.Maui.Handlers.WindowHandler.MapX(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! view) -> void
-static Microsoft.Maui.Handlers.WindowHandler.MapY(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! view) -> void
+static Microsoft.Maui.Handlers.WindowHandler.MapWidth(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! window) -> void
+static Microsoft.Maui.Handlers.WindowHandler.MapX(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! window) -> void
+static Microsoft.Maui.Handlers.WindowHandler.MapY(Microsoft.Maui.Handlers.IWindowHandler! handler, Microsoft.Maui.IWindow! window) -> void
 static Microsoft.Maui.Handlers.WindowHandler.Mapper -> Microsoft.Maui.IPropertyMapper<Microsoft.Maui.IWindow!, Microsoft.Maui.Handlers.IWindowHandler!>!
 static Microsoft.Maui.Hosting.AppHostBuilderExtensions.ConfigureAnimations(this Microsoft.Maui.Hosting.MauiAppBuilder! builder) -> Microsoft.Maui.Hosting.MauiAppBuilder!
 static Microsoft.Maui.Hosting.AppHostBuilderExtensions.ConfigureDispatching(this Microsoft.Maui.Hosting.MauiAppBuilder! builder) -> Microsoft.Maui.Hosting.MauiAppBuilder!
@@ -2195,6 +2236,7 @@ static Microsoft.Maui.LifecycleEvents.LifecycleEventServiceExtensions.InvokeEven
 static Microsoft.Maui.LifecycleEvents.MauiAppHostBuilderExtensions.ConfigureLifecycleEvents(this Microsoft.Maui.Hosting.MauiAppBuilder! builder, System.Action<Microsoft.Maui.LifecycleEvents.ILifecycleBuilder!>? configureDelegate) -> Microsoft.Maui.Hosting.MauiAppBuilder!
 static Microsoft.Maui.MauiApplication.Current.get -> Microsoft.Maui.MauiApplication!
 static Microsoft.Maui.MauiApplicationEntry.OnBackground() -> void
+static Microsoft.Maui.MauiApplicationEntry.OnConfigurationUpdated(int colorMode) -> void
 static Microsoft.Maui.MauiApplicationEntry.OnDestroy() -> void
 static Microsoft.Maui.MauiApplicationEntry.OnForeground() -> void
 static Microsoft.Maui.MauiApplicationEntry.Run(Microsoft.Maui.MauiApplication! application) -> void

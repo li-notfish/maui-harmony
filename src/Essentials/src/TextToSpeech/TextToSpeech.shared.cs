@@ -232,7 +232,7 @@ namespace Microsoft.Maui.Media
 			try
 			{
 				await semaphore.WaitAsync(cancelToken);
-				await PlatformSpeakAsync(text, options, cancelToken);
+				await PlatformSpeakAsync(text, options ?? new SpeechOptions(), cancelToken);
 			}
 			finally
 			{

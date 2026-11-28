@@ -121,7 +121,13 @@ public static class HarmonyViewExtensions
 			? ArkUI_HitTestMode.ARKUI_HIT_TEST_MODE_NONE
 			: ArkUI_HitTestMode.ARKUI_HIT_TEST_MODE_DEFAULT);
 
-	public static void UpdateFlowDirection(this ArkNode node, IView view) { }
+	public static void UpdateFlowDirection(this ArkNode node, IView view) =>
+		node.SetLayoutDirection(view.FlowDirection switch
+		{
+			FlowDirection.LeftToRight => ArkUI_Direction.ARKUI_DIRECTION_LTR,
+			FlowDirection.RightToLeft => ArkUI_Direction.ARKUI_DIRECTION_RTL,
+			_ => ArkUI_Direction.ARKUI_DIRECTION_AUTO,
+		});
 
 	public static void UpdateToolTip(this ArkNode node, ToolTip? toolTip) { }
 

@@ -1,4 +1,5 @@
 using System;
+using Microsoft.Maui.ApplicationModel;
 
 namespace Microsoft.Maui
 {
@@ -20,5 +21,13 @@ namespace Microsoft.Maui
 
 		/// <summary>Forwards the current ability's destroy event.</summary>
 		public static void OnDestroy() => MauiApplication.Current?.OnDestroy();
+
+		/// <summary>Updates the application theme from an ability configuration callback.</summary>
+		/// <param name="colorMode">The HarmonyOS configuration color mode.</param>
+		public static void OnConfigurationUpdated(int colorMode)
+		{
+			AppInfoImplementation.SetConfigurationColorMode(colorMode);
+			MauiApplication.Current?.Application?.ThemeChanged();
+		}
 	}
 }

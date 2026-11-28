@@ -1,5 +1,7 @@
 #if __IOS__ || MACCATALYST || MONOANDROID || WINDOWS || TIZEN
 using PlatformView = Microsoft.Maui.Platform.PlatformTouchGraphicsView;
+#elif HARMONYOS
+using PlatformView = HarmonyOS.ArkUI.ArkCustomDrawNode;
 #else
 using PlatformView = System.Object;
 #endif

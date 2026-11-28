@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 Microsoft.Maui.Accessibility.ISemanticScreenReader
 Microsoft.Maui.Accessibility.ISemanticScreenReader.Announce(string! text) -> void
 Microsoft.Maui.Accessibility.SemanticScreenReader
